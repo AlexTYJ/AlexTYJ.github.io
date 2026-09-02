@@ -14,6 +14,24 @@
 # are deliberately absent even though the repo's stars are counted (GitHub has
 # no way to attribute stars to one half of a repository).
 
+- date: 2026-09
+  repo: microsoft/VibeVoice
+  role: first
+  # TODO: swap to the VibeVoice-ASR-Streaming ID once it is live; 2601.18184 is VibeVoice-ASR.
+  arxiv: "2601.18184"
+  hf_models:
+    - microsoft/VibeVoice-ASR-Streaming-7B
+    - microsoft/VibeVoice-ASR-Streaming-1.5B
+    - microsoft/VibeVoice-ASR
+    - microsoft/VibeVoice-ASR-HF
+  desc_en: >-
+    Open-Source Frontier Voice AI — VibeVoice-ASR-Streaming, my first-author
+    work, is one of the first LLM-based end-to-end approaches to streaming
+    speaker-attributed ASR, emitting "who said what" as speech arrives. The
+    same repository hosts VibeVoice-ASR, which I contributed to, for
+    single-pass processing of up to 60 minutes of audio.
+  desc_zh: "开源前沿语音 AI —— VibeVoice-ASR-Streaming 是我的一作工作，最早一批基于大模型的端到端流式 speaker-attributed ASR 之一，边说边输出「谁说了什么」。同一仓库还包含我参与的 VibeVoice-ASR，支持单次处理长达 60 分钟的音频。"
+
 - date: 2026-07
   repo: microsoft/VibeASR.cpp
   role: co
@@ -65,19 +83,6 @@
     preservation, emotion and paralinguistic fidelity, temporal consistency,
     and latency.
   desc_zh: "OpenSTBench —— 面向语音翻译的统一多维度评测框架，覆盖离线与流式设定下的 S2TT 与 S2ST 系统，联合衡量翻译质量、语音质量、说话人保持、情感与副语言信息还原、时序一致性与延迟。"
-
-- date: 2026-01
-  repo: microsoft/VibeVoice
-  role: co
-  arxiv: "2601.18184"
-  hf_models:
-    - microsoft/VibeVoice-ASR
-    - microsoft/VibeVoice-ASR-HF
-  desc_en: >-
-    Open-Source Frontier Voice AI — VibeVoice-ASR supports single-pass
-    processing for up to 60 minutes of audio, unifying ASR, speaker
-    diarization, and timestamping. 50+ languages supported.
-  desc_zh: "开源前沿语音 AI —— VibeVoice-ASR 支持单次处理长达 60 分钟的音频，把语音识别、说话人日志与时间戳统一在一个框架内，支持 50 多种语言。"
 
 - date: 2026-01
   repo: SWivid/Habibi-TTS
