@@ -5,9 +5,13 @@
 # Keep the text to one line — this is a feed, not a blog.
 
 - date: 2026-09-03
-  zh: "第一作者工作 VibeVoice-ASR-Streaming 发布，边说边转写「谁在何时说了什么」的流式语音识别模型。"
+  zh: "第一作者工作 VibeVoice-ASR-Streaming 发布，边说边转写「谁说了什么」的流式语音识别模型。"
   en: "VibeVoice-ASR-Streaming is out — my first-author work, streaming speaker-attributed ASR that transcribes \"who said what\" as speech arrives."
   url: /publication/2026-09-03-vibevoice-asr-streaming
+
+- date: 2026-09-01
+  zh: "正式入学上海创智学院、中国科学院大学与中国科学院自动化研究所，开始博士阶段的学习。"
+  en: "Started my Ph.D. at the Shanghai Innovation Institute, the University of Chinese Academy of Sciences, and the Institute of Automation, CAS."
 
 - date: 2026-07-23
   zh: "VibeVoice-ASR-BitNet 技术报告发布，在边缘 CPU 上实现实时多语种识别。"
