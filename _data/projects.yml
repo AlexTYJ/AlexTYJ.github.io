@@ -17,8 +17,8 @@
 - date: 2026-09
   repo: microsoft/VibeVoice
   role: first
-  # TODO: swap to the VibeVoice-ASR-Streaming ID once it is live; 2601.18184 is VibeVoice-ASR.
-  arxiv: "2601.18184"
+  # 2609.02812 is VibeVoice-ASR-Streaming; the repo also carries VibeVoice-ASR (2601.18184).
+  arxiv: "2609.02812"
   hf_models:
     - microsoft/VibeVoice-ASR-Streaming-7B
     - microsoft/VibeVoice-ASR-Streaming-1.5B
