@@ -12,7 +12,10 @@
     <article class="widget-card widget-card--pub widget-card--{{ pub.category | replace: '_', '-' }}">
       {% if pub.header.teaser %}
         {% capture pub_url %}{{ base_path }}{{ pub.permalink }}{% endcapture %}
+        <div class="research-figure">
         {% include publication-figure.html src=pub.header.teaser modifier="card" link=pub_url %}
+        <button type="button" class="figure-zoom" hidden aria-haspopup="dialog"><span aria-hidden="true">⛶</span> <span class="i18n-zh">看大图</span><span class="i18n-en">Enlarge</span></button>
+        </div>
       {% endif %}
       <header class="widget-card__meta">
         <span class="widget-card__tag"><span class="i18n-zh">{{ site.publication_category[pub.category].title_zh | default: site.publication_category[pub.category].title | default: "论文" }}</span><span class="i18n-en">{{ site.publication_category[pub.category].title | default: "Publication" }}</span></span>
@@ -30,3 +33,7 @@
   {% endfor %}
 </div>
 <p class="widget-more"><a href="{{ base_path }}/publications/"><span class="i18n-zh">查看全部论文 &rarr;</span><span class="i18n-en">All publications &rarr;</span></a></p>
+<dialog class="figure-viewer" aria-labelledby="figure-title">
+  <form method="dialog"><button type="submit" autofocus><span class="i18n-zh">关闭</span><span class="i18n-en">Close</span> ×</button></form>
+  <figure><img alt=""><figcaption id="figure-title"></figcaption></figure>
+</dialog>

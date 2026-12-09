@@ -116,12 +116,8 @@ html {
    ========================================================================== */
 
 .author__avatar img {
-  /* profile.png is a 2:3 portrait, so the theme's border-radius:50% renders it
-     as an ellipse. Crop to a square and bias the framing upward to keep the
-     face centred. */
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: 50% 22%;
   transition: box-shadow 0.2s ease-in-out;
 }
 

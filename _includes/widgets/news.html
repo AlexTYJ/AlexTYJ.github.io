@@ -14,6 +14,15 @@
 
 {% if news.size > 0 %}
 <div class="news-feed">
+  <div class="news-years" hidden>
+    <button type="button" data-year="recent" aria-pressed="true"><span class="i18n-zh">近期</span><span class="i18n-en">Recent</span></button>
+    {% assign previous_year = "" %}
+    {% for item in news %}
+      {% assign year = item.date | date: "%Y" %}
+      {% if year != previous_year %}<button type="button" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>{% endif %}
+      {% assign previous_year = year %}
+    {% endfor %}
+  </div>
   <ol class="news-list">
     {% for item in news limit: visible_count %}
       {% include widgets/news-item.html item=item now_epoch=now_epoch recent_window=recent_window %}

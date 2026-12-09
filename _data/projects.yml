@@ -14,6 +14,17 @@
 # are deliberately absent even though the repo's stars are counted (GitHub has
 # no way to attribute stars to one half of a repository).
 
+- date: 2026-11
+  repo: Antares-97/GigaSpeech3
+  role: co
+  arxiv: "2611.02476"
+  hf_models:
+    - Antares97/gigaspeech3_model
+  hf_datasets:
+    - speechcolab/gigaspeech3
+  desc_zh: "GigaSpeech 3 包含约 3.9 万小时、1,000 万段弱标注语音，覆盖五种阿拉伯语方言。"
+  desc_en: "GigaSpeech 3 contains about 10 million weakly transcribed segments across five Arabic dialects, totaling approximately 39,000 hours."
+
 - date: 2026-09
   repo: microsoft/VibeVoice
   role: first

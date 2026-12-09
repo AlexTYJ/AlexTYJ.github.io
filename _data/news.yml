@@ -4,6 +4,11 @@
 # and `en` text. `url` is optional; when present the whole line becomes a link.
 # Keep the text to one line — this is a feed, not a blog.
 
+- date: 2026-11-02
+  zh: "GigaSpeech 3 预印本发布，介绍覆盖五种阿拉伯语方言的 3.9 万小时弱标注语料。"
+  en: "Our GigaSpeech 3 preprint introduces 39,000 hours of weakly transcribed speech across five Arabic dialects."
+  url: /publication/2026-11-02-gigaspeech-3
+
 - date: 2026-09-03
   zh: "第一作者工作 VibeVoice-ASR-Streaming 发布，边说边转写「谁说了什么」的流式语音识别模型。"
   en: "VibeVoice-ASR-Streaming is out — my first-author work, streaming speaker-attributed ASR that transcribes \"who said what\" as speech arrives."
