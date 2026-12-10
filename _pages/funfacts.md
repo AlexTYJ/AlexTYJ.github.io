@@ -1,7 +1,7 @@
 ---
 permalink: /funfacts/
-title: "Fun facts"
-title_zh: "趣事"
+title: "Fun Facts"
+title_zh: "Fun Facts"
 author_profile: true
 redirect_from: 
   - "/funfacts.html"
