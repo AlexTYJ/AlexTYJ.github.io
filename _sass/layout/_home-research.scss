@@ -100,7 +100,7 @@
   .speech-intro__signal { width: 19%; opacity: .38; }
   .speech-intro p { max-width: 80%; text-wrap: balance; }
   .speech-intro h2 { max-width: 85%; }
-  .widget-grid--pubs, .widget-grid--areas { grid-template-columns: minmax(0, 1fr); }
+  .widget-grid--areas { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

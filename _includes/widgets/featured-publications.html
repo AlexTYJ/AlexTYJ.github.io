@@ -1,32 +1,15 @@
-{% include base_path %}
-{% comment %}
-  Curated via `featured: true` in a publication's front matter. With nothing
-  flagged, fall back to the most recent entries so the widget is never empty.
-{% endcomment %}
-{% assign featured = site.publications | where: "featured", true | sort: "date" | reverse %}
-{% if featured.size == 0 %}
-  {% assign featured = site.publications | sort: "date" | reverse %}
-{% endif %}
-<div class="widget-grid widget-grid--pubs">
-  {% for pub in featured limit: 4 %}
-    <article class="widget-card widget-card--pub widget-card--{{ pub.category | replace: '_', '-' }}">
-      {% if pub.header.teaser %}
-        {% capture pub_url %}{{ base_path }}{{ pub.permalink }}{% endcapture %}
-        {% include publication-figure.html src=pub.header.teaser modifier="card" link=pub_url %}
-      {% endif %}
-      <header class="widget-card__meta">
-        <span class="widget-card__tag"><span class="i18n-zh">{{ site.publication_category[pub.category].title_zh | default: site.publication_category[pub.category].title | default: "论文" }}</span><span class="i18n-en">{{ site.publication_category[pub.category].title | default: "Publication" }}</span></span>
-        <time datetime="{{ pub.date | date: '%Y-%m-%d' }}">{{ pub.date | date: "%Y" }}</time>
-      </header>
-      <h3 class="widget-card__title">
-        <a href="{{ base_path }}{{ pub.permalink }}">{{ pub.title }}</a>
-      </h3>
-      {% if pub.venue %}<p class="widget-card__venue">{{ pub.venue }}</p>{% endif %}
-      <p class="widget-card__desc">{{ pub.excerpt | strip_html | strip_newlines | truncate: 120 }}</p>
-      {% if pub.paperurl %}
-        <p class="widget-card__links"><a href="{{ pub.paperurl }}"><span class="i18n-zh">阅读论文 &rarr;</span><span class="i18n-en">Read paper &rarr;</span></a></p>
-      {% endif %}
-    </article>
+{% assign papers = site.publications | sort: "date" | reverse %}
+<ul class="paper-index">
+  {% for paper in papers %}
+    <li>
+      <a href="{{ paper.url | relative_url }}">
+        {% if paper.header.teaser %}
+          {% assign thumb = paper.header.teaser %}
+          {% unless thumb contains '://' %}{% assign thumb = thumb | prepend: '/images/' | relative_url %}{% endunless %}
+          <img src="{{ thumb | escape }}" alt="" width="76" height="44" loading="lazy" decoding="async">
+        {% endif %}
+        <span>{{ paper.title | escape }}</span>
+      </a>
+    </li>
   {% endfor %}
-</div>
-<p class="widget-more"><a href="{{ base_path }}/publications/"><span class="i18n-zh">查看全部论文 &rarr;</span><span class="i18n-en">All publications &rarr;</span></a></p>
+</ul>

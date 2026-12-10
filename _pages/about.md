@@ -12,7 +12,7 @@ redirect_from:
   <div class="speech-intro__signal" aria-hidden="true">{% assign peaks = "9,16,12,25,39,22,14,26,48,61,42,19,11,25,37,18,10,15,30,46,34,19,9,14,23,12,7" | split: "," %}{% for peak in peaks %}<i style="--peak:{{ peak }}px"></i>{% endfor %}</div>
   <h2 id="speech-title"><span class="i18n-zh">语音识别研究</span><span class="i18n-en">Speech recognition research</span></h2>
   <p><span class="i18n-zh">多说话人识别、低资源语言与流式转写</span><span class="i18n-en">Multi-speaker recognition, low-resource languages and streaming transcription</span></p>
-  <a href="#selected-work"><span class="i18n-zh">精选论文</span><span class="i18n-en">Selected work</span> ↓</a>
+  <a href="#selected-work"><span class="i18n-zh">论文</span><span class="i18n-en">Publications</span> ↓</a>
 </section>
 
 <div class="i18n-zh" markdown="1">
@@ -52,14 +52,14 @@ My research centres on speech recognition — multi-speaker ASR, low-resource AS
 
 {% include widgets/news.html %}
 
-## <span class="i18n-zh">研究方向</span><span class="i18n-en">Research areas</span>
-
-{% include widgets/research-areas.html %}
-
-## <span class="i18n-zh">精选论文</span><span class="i18n-en">Selected publications</span>
+## <span class="i18n-zh">论文</span><span class="i18n-en">Publications</span>
 {: #selected-work}
 
 {% include widgets/featured-publications.html %}
+
+## <span class="i18n-zh">研究方向</span><span class="i18n-en">Research areas</span>
+
+{% include widgets/research-areas.html %}
 
 ## <span class="i18n-zh">教育经历</span><span class="i18n-en">Education</span>
 

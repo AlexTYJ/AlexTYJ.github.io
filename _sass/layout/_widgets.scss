@@ -118,63 +118,46 @@ a.widget-card--area {
   text-transform: uppercase;
 }
 
-/*
-   Publication cards
-   ========================================================================== */
+/* Homepage publication index */
+.page__content .paper-index {
+  margin: .55rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
 
-.widget-card__meta {
-  display: flex;
-  gap: 0.75rem;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 0.45rem;
-  color: var(--global-text-color-light);
-  font-size: 0.72em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.widget-card__tag {
-  color: var(--group-accent);
-}
-
-.widget-card__venue {
-  margin: 0.35rem 0 0;
-  color: var(--global-text-color-light);
-  font-size: 0.8em;
-  font-style: italic;
-}
-
-.widget-card__links {
-  /* Cards in a row stretch to equal height; pin the link to the bottom so the
-     row reads as a set rather than four ragged blocks. */
-  margin: auto 0 0;
-  padding-top: 0.7rem;
-  font-size: 0.82em;
-  font-weight: 600;
-
-  a {
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
+  li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--global-border-color);
   }
-}
-
-.widget-more {
-  margin: 0.85rem 0 0;
-  font-size: 0.88em;
-  font-weight: 600;
-
   a {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    min-height: 48px;
+    padding: .36rem .2rem;
+    color: var(--global-text-color);
+    font-size: .94em;
+    font-weight: 600;
+    line-height: 1.4;
     text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
+  }
+  a:hover, a:focus-visible { color: var(--global-link-color); }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  img {
+    flex: none;
+    width: 76px;
+    height: 44px;
+    margin: 0;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+    background: white;
+    object-fit: contain;
+  }
+  span { overflow-wrap: anywhere; }
+}
+@media (max-width: 540px) {
+  .page__content .paper-index {
+    a { gap: .65rem; }
+    img { width: 54px; height: 36px; }
   }
 }
