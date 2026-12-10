@@ -1,19 +1,6 @@
-/* ==========================================================================
-   BILINGUAL CONTENT
-
-   Both languages ship in the markup and CSS picks the visible one from the
-   `data-lang` attribute that _includes/head/custom.html writes onto <html>
-   before first paint.
-
-   Only the hidden side is ever given a display value. That way the visible
-   side keeps whatever display its layout gave it — table-cell, list-item,
-   flex — instead of being forced back to a guessed default, and the page
-   still reads as Chinese when JavaScript is off, because the attribute is
-   simply absent and the :not() selector still matches.
-   ========================================================================== */
-
-html:not([data-lang="en"]) .i18n-en,
-html[data-lang="en"] .i18n-zh {
+/* Hidden translations yield to the visible translation's normal layout. */
+html:not([data-lang="zh"]) .i18n-zh,
+html[data-lang="zh"] .i18n-en {
   display: none;
 }
 
@@ -44,8 +31,20 @@ html[data-lang="en"] .i18n-zh {
   }
 }
 
-#lang-toggle {
-  font-size: 0.78em;
+.greedy-nav .visible-links #lang-toggle {
+  min-height: 2.25rem;
+  gap: 0.4em;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--global-link-color);
+  background: var(--global-bg-color);
+  background: color-mix(in srgb, currentColor 9%, var(--global-bg-color));
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  line-height: 1.2;
+
+  &::before { content: none; }
+  &:hover { background: color-mix(in srgb, currentColor 16%, var(--global-bg-color)); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }

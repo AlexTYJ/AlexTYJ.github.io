@@ -2,13 +2,8 @@
 
 <!-- start custom head snippets -->
 
-<!-- Language. Both languages sit in the markup and CSS picks one, so the
-     attribute has to land before the first paint or the page flashes the wrong
-     one. Chinese is the default, including with JavaScript switched off, since
-     the stylesheet keys off :not([data-lang="en"]).
-
-     compress_html strips newlines outside <pre>, so a line comment inside this
-     script would swallow everything after it. Block comments only. -->
+<!-- Apply the saved language before first paint. Keep JS comments block-style
+     because compress_html strips newlines. -->
 <script>
   (function () {
     var root = document.documentElement;
@@ -18,17 +13,24 @@
     };
     var stored = null;
     try { stored = localStorage.getItem("lang"); } catch (e) {}
-    apply(stored === "en" ? "en" : "zh");
+    apply(stored === "zh" ? "zh" : "en");
 
     /* Delegated, so it survives the greedy nav moving the toggle between the
        visible and hidden link lists, and so the handler can live here rather
        than in assets/js/_main.js, which only reaches the page through the
        checked-in main.min.js build artefact. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === " " && e.target.id === "lang-toggle") {
+        e.preventDefault();
+        if (!e.repeat) { e.target.click(); }
+      }
+    });
     document.addEventListener("click", function (e) {
       if (!e.target || !e.target.closest || !e.target.closest("#lang-toggle")) { return; }
       e.preventDefault();
       var next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
       apply(next);
+      window.dispatchEvent(new Event("resize"));
       try { localStorage.setItem("lang", next); } catch (err) {}
     });
   })();

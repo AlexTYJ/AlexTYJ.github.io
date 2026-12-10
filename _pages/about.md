@@ -10,21 +10,21 @@ redirect_from:
 
 <div class="i18n-zh" markdown="1">
 
-大家好，我是涂宇杰。目前为中国科学院自动化研究所和上海创智学院的联培博士生，由[陈谐](https://chenxie95.github.io/)副教授与[张家俊](https://people.ucas.ac.cn/~jiajunzhang)研究员共同指导。我出生于江苏无锡，现居上海。我本科毕业于中国科学院大学。此外，我曾以访问学生身份在美国加州大学伯克利分校学习半年。
+大家好，我是涂宇杰，出生于江苏无锡，现居上海。我是中国科学院自动化研究所与上海创智学院联合培养的博士生，师从[陈谐](https://chenxie95.github.io/)副教授和[张家俊](https://people.ucas.ac.cn/~jiajunzhang)研究员，主要研究语音识别。
 
-我很幸运能在求学过程中走进许多顶尖科研机构。自 2024 年 3 月起，我成为上海交通大学跨媒体语言智能实验室（X-LANCE）的科研实习生，由[陈谐](https://chenxie95.github.io/)副教授指导。2025 年 10 月至 2026 年 8 月，我在微软亚洲研究院（MSRA）的通用人工智能研究组实习，由余剑威博士与[彭智亮](https://pengzhiliang.github.io/)博士共同指导。在本科的科研实践与毕业设计阶段，我的指导老师是[刘斌](https://people.ucas.edu.cn/~bin.liu)副研究员。在此之前，我也曾在字节跳动的 TikTok 部门进行过暑期实习。
+我本科毕业于中国科学院大学，在[刘斌](https://people.ucas.edu.cn/~bin.liu)副研究员的指导下开展科研并完成毕业设计。2024 年 3 月，我加入上海交通大学跨媒体语言智能实验室（X-LANCE），跟随[陈谐](https://chenxie95.github.io/)副教授开展研究。本科期间，我也曾赴加州大学伯克利分校访学半年。
 
-我目前的主要研究方向集中在语音识别，具体包括多说话人语音识别、低资源语音识别、流式语音识别等。此外，我对其他语音方向也有潜在的兴趣。
+目前，我在腾讯天籁实验室做科研实习。2025 年 10 月至 2026 年 8 月，我在微软亚洲研究院（MSRA）实习，所在的通用人工智能研究组（GenAI）由[韦福如](https://thegenerality.com/)博士带领，我的实习导师是[余剑威](https://scholar.google.com/citations?user=fY1IJ4wAAAAJ&hl=zh-CN)博士和[彭智亮](https://pengzhiliang.github.io/)博士。此前，我还曾在字节跳动 TikTok 团队暑期实习。
 
 </div>
 
 <div class="i18n-en" markdown="1">
 
-Hi, I am Yujie Tu, a Ph.D. student jointly trained by the Institute of Automation, Chinese Academy of Sciences and the Shanghai Innovation Institute, advised by Assoc. Prof. [Xie Chen](https://chenxie95.github.io/) and Prof. [Jiajun Zhang](https://people.ucas.ac.cn/~jiajunzhang). I was born in Wuxi, Jiangsu, and now live in Shanghai. I received my bachelor's degree from the University of Chinese Academy of Sciences, and spent half a year at the University of California, Berkeley as a visiting student.
+Hi, I’m Yujie Tu. I was born in Wuxi, Jiangsu, and now live in Shanghai. I’m a PhD student studying speech recognition in a joint program between the Institute of Automation at the Chinese Academy of Sciences and the Shanghai Innovation Institute. My advisors are [Xie Chen](https://chenxie95.github.io/) and [Jiajun Zhang](https://people.ucas.ac.cn/~jiajunzhang).
 
-I have been fortunate to work in several outstanding research groups. Since March 2024 I have been a research intern at the Cross Media Language Intelligence Lab (X-LANCE), Shanghai Jiao Tong University, advised by Assoc. Prof. [Xie Chen](https://chenxie95.github.io/). From October 2025 to August 2026 I interned with the General Artificial Intelligence group at Microsoft Research Asia (MSRA), advised by Dr. Jianwei Yu and Dr. [Zhiliang Peng](https://pengzhiliang.github.io/). My undergraduate research and thesis were supervised by Assoc. Prof. [Bin Liu](https://people.ucas.edu.cn/~bin.liu). Before that I spent a summer interning on TikTok at ByteDance.
+I earned my bachelor’s degree at the University of Chinese Academy of Sciences, where [Bin Liu](https://people.ucas.edu.cn/~bin.liu) supervised my undergraduate research and thesis. In March 2024, I joined [Xie Chen](https://chenxie95.github.io/)’s group at Shanghai Jiao Tong University’s Cross Media Language Intelligence Lab (X-LANCE). I also spent six months as a visiting student at the University of California, Berkeley.
 
-My research centres on speech recognition — multi-speaker ASR, low-resource ASR, and streaming ASR in particular. I am also drawn to the wider speech field.
+I’m currently a research intern at Tencent Ethereal Audio Lab. From October 2025 to August 2026, I interned in [Furu Wei](https://thegenerality.com/)’s General Artificial Intelligence (GenAI) group at Microsoft Research Asia (MSRA), where I worked with my mentors [Jianwei Yu](https://scholar.google.com/citations?user=fY1IJ4wAAAAJ&hl=zh-CN) and [Zhiliang Peng](https://pengzhiliang.github.io/). Before that, I spent a summer with the TikTok team at ByteDance.
 
 </div>
 
