@@ -1,6 +1,6 @@
 # Homepage "news" feed, newest first. Rendered by _includes/widgets/news.html.
 #
-# Each entry needs a `date` (used for ordering and for the NEW badge) plus `zh`
+# Each entry needs a `date` (used for ordering) plus `zh`
 # and `en` text. `url` is optional; when present the whole line becomes a link.
 # Keep the text to one line — this is a feed, not a blog.
 

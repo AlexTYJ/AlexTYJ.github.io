@@ -68,20 +68,6 @@
   }
 }
 
-.news-item__badge {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0.05em 0.45em;
-  border-radius: 999px;
-  background: var(--global-link-color);
-  color: #fff;
-  font-size: 0.72em;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  vertical-align: 0.08em;
-}
-
 /* Older entries, folded away behind a <details> so this needs no JavaScript. */
 .news-more {
   summary {
