@@ -1,163 +1,49 @@
-/* ==========================================================================
-   HOMEPAGE WIDGETS
+/* Homepage text lists */
+.page__content .research-areas,
+.page__content .publication-references {
+  padding-inline-start: 1.45em;
+  margin-block: .6rem 1.25rem;
 
-   Card grids used by _includes/widgets/*. Everything is driven by the
-   --global-* custom properties so the cards follow the light/dark theme, and
-   by --group-accent so a publication category keeps the same colour it has on
-   the publications page.
-   ========================================================================== */
+  li { margin-block: .48rem; }
+}
 
-.widget-grid {
+.research-areas a { font-weight: 600; }
+.page__content .publication-references {
+  font-size: .9em;
+  line-height: 1.55;
+
+  li::marker { color: var(--global-text-color-light); }
+  a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  a:hover, a:focus-visible { color: var(--global-link-color); }
+}
+
+.featured-papers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 1.25rem 0 0.5rem;
+  margin: 1rem 0 1.5rem;
 }
 
-.widget-card {
-  --group-accent: var(--global-link-color);
-
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  padding: 1.1rem 1.15rem 1.15rem;
+.page__content .featured-paper {
+  --paper-accent: var(--global-link-color);
+  display: block;
+  padding: 1rem;
   border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  background-color: var(--global-bg-color);
-  overflow: hidden;
-  transition: border-color 0.18s ease-in-out, box-shadow 0.18s ease-in-out,
-    transform 0.18s ease-in-out;
-
-  /* Accent rail on the left edge, tinted per research area. */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--group-accent);
-  }
-
-  &:hover {
-    border-color: var(--group-accent);
-    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.1);
-    transform: translateY(-2px);
-  }
-}
-
-/* Same accents as .publication-group--* on the publications page. */
-.widget-card--low-resource-speech {
-  --group-accent: var(--accent-low-resource-speech);
-}
-
-.widget-card--multi-speaker-asr {
-  --group-accent: var(--accent-multi-speaker-asr);
-}
-
-.widget-card--speech-synthesis-translation {
-  --group-accent: var(--accent-speech-synthesis-translation);
-}
-
-.widget-card__title {
-  margin: 0.15rem 0 0;
-  font-size: 1.05em;
-  line-height: 1.35;
-
-  a {
-    color: var(--global-text-color);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--global-link-color);
-    }
-  }
-}
-
-.widget-card__desc {
-  margin: 0.5rem 0 0;
-  color: var(--global-text-color-light);
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-
-/*
-   Research area cards
-   ========================================================================== */
-
-/* The whole card is one <a>, so .page__content a would draw an underline across
-   the title and description. text-decoration cannot be cancelled by a
-   descendant, so it has to be turned off here, on the anchor itself, with
-   enough specificity to beat .page__content a. */
-a.widget-card--area {
+  border-inline-start: 3px solid var(--paper-accent);
+  border-radius: 6px;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
   text-decoration: none;
 
-  .widget-card__title {
-    color: var(--global-text-color);
-  }
+  &--low-resource-speech { --paper-accent: var(--accent-low-resource-speech); }
+  &--multi-speaker-asr { --paper-accent: var(--accent-multi-speaker-asr); }
 
-  &:hover .widget-card__title {
-    color: var(--group-accent);
-  }
+  h3 { margin: 0; font-size: 1.03em; line-height: 1.35; overflow-wrap: anywhere; }
+  p { margin: .45rem 0 0; color: var(--global-text-color-light); font-size: .85em; line-height: 1.55; }
+  &:hover h3, &:focus-visible h3 { color: var(--global-link-color); }
+  &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
 }
 
-.widget-card__count {
-  display: block;
-  color: var(--group-accent);
-  font-size: 1.5em;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.widget-card__count-unit {
-  color: var(--global-text-color-light);
-  font-size: 0.5em;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-/* Homepage publication index */
-.page__content .paper-index {
-  margin: .55rem 0 1.25rem;
-  padding: 0;
-  list-style: none;
-
-  li {
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--global-border-color);
-  }
-  a {
-    display: flex;
-    align-items: center;
-    gap: .85rem;
-    min-height: 48px;
-    padding: .36rem .2rem;
-    color: var(--global-text-color);
-    font-size: .94em;
-    font-weight: 600;
-    line-height: 1.4;
-    text-decoration: none;
-  }
-  a:hover, a:focus-visible { color: var(--global-link-color); }
-  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  img {
-    flex: none;
-    width: 76px;
-    height: 44px;
-    margin: 0;
-    border: 1px solid var(--global-border-color);
-    border-radius: 4px;
-    background: white;
-    object-fit: contain;
-  }
-  span { overflow-wrap: anywhere; }
-}
-@media (max-width: 540px) {
-  .page__content .paper-index {
-    a { gap: .65rem; }
-    img { width: 54px; height: 36px; }
-  }
+@media (max-width: 640px) {
+  .featured-papers { grid-template-columns: minmax(0, 1fr); }
 }

@@ -37,10 +37,6 @@
   }
 }
 
-@media (max-width: 540px) {
-  .widget-grid--areas { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .career-rail {

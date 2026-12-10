@@ -1,6 +1,9 @@
 ---
 title: "GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark"
 collection: publications
+featured_order: 1
+featured_summary_zh: "用真实录音评测多语种语音识别与翻译，涵盖方言、口音、专业术语和不同年龄段的说话人。"
+featured_summary_en: "Evaluates multilingual speech recognition and translation on real recordings across dialects, accents, specialist terminology and speaker ages."
 category: low_resource_speech
 permalink: /publication/2026-06-27-gigaspeechbench
 header:

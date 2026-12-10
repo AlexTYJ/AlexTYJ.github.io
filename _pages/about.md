@@ -32,10 +32,15 @@ My research centres on speech recognition — multi-speaker ASR, low-resource AS
 
 {% include widgets/news.html %}
 
-## <span class="i18n-zh">论文</span><span class="i18n-en">Publications</span>
+## <span class="i18n-zh">代表性论文</span><span class="i18n-en">Selected publications</span>
 {: #selected-work}
 
 {% include widgets/featured-publications.html %}
+
+## <span class="i18n-zh">全部论文</span><span class="i18n-en">All publications</span>
+{: #all-publications}
+
+{% include widgets/publication-list.html %}
 
 ## <span class="i18n-zh">研究方向</span><span class="i18n-en">Research areas</span>
 

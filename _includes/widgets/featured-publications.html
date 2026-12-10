@@ -1,15 +1,10 @@
-{% assign papers = site.publications | sort: "date" | reverse %}
-<ul class="paper-index">
-  {% for paper in papers %}
-    <li>
-      <a href="{{ paper.url | relative_url }}">
-        {% if paper.header.teaser %}
-          {% assign thumb = paper.header.teaser %}
-          {% unless thumb contains '://' %}{% assign thumb = thumb | prepend: '/images/' | relative_url %}{% endunless %}
-          <img src="{{ thumb | escape }}" alt="" width="76" height="44" loading="lazy" decoding="async">
-        {% endif %}
-        <span>{{ paper.title | escape }}</span>
-      </a>
-    </li>
+{% assign featured = site.publications | where_exp: "paper", "paper.featured_order != nil" | sort: "featured_order" %}
+<div class="featured-papers">
+  {% for paper in featured %}
+    <a class="featured-paper featured-paper--{{ paper.category | replace: '_', '-' }}" href="{{ paper.url | relative_url }}" aria-labelledby="featured-title-{{ forloop.index }}">
+      {% if paper.header.teaser %}{% include publication-figure.html src=paper.header.teaser modifier="card" %}{% endif %}
+      <h3 id="featured-title-{{ forloop.index }}">{{ paper.title | escape }}</h3>
+      <p><span class="i18n-zh">{{ paper.featured_summary_zh | escape }}</span><span class="i18n-en">{{ paper.featured_summary_en | escape }}</span></p>
+    </a>
   {% endfor %}
-</ul>
+</div>

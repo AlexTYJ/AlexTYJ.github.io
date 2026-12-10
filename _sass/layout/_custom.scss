@@ -157,8 +157,7 @@ html[data-theme="dark"] .social-icons {
 /* The light-mode hover shadows are tinted near-black, which is invisible once
    the page behind them is already dark. Deepen and spread them instead. */
 html[data-theme="dark"] {
-  .author__avatar:hover img,
-  .widget-card:hover {
+  .author__avatar:hover img {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   }
 }

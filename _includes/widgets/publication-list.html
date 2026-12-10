@@ -1,0 +1,7 @@
+{% assign papers = site.publications | sort: "date" | reverse %}
+<ol class="publication-references">
+  {% for paper in papers %}
+    {% capture title_link %}<a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>{% endcapture %}
+    <li>{% if paper.citation %}{{ paper.citation | replace_first: paper.title, title_link }}{% else %}{{ title_link }}. <i>{{ paper.venue | escape }}</i> ({{ paper.date | date: "%Y" }}).{% endif %}</li>
+  {% endfor %}
+</ol>
