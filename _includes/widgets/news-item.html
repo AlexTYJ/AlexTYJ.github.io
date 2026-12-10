@@ -7,14 +7,17 @@
 {% include base_path %}
 {% assign item = include.item %}
 <li class="news-item">
-  <time class="news-item__date" datetime="{{ item.date | date: '%Y-%m-%d' }}">
+  <time class="news-item__date" datetime="{{ item.date | date: '%Y-%m' }}">
     <span class="i18n-zh">{{ item.date | date: "%Y.%m" }}</span><span class="i18n-en">{{ item.date | date: "%b %Y" }}</span>
   </time>
   <div class="news-item__body">
-    {% if item.url %}
-      <a href="{% if item.url contains '://' %}{{ item.url }}{% else %}{{ base_path }}{{ item.url }}{% endif %}"><span class="i18n-zh">{{ item.zh }}</span><span class="i18n-en">{{ item.en }}</span></a>
-    {% else %}
-      <span class="i18n-zh">{{ item.zh }}</span><span class="i18n-en">{{ item.en }}</span>
-    {% endif %}
+    {% if item.emoji %}<span class="news-item__emoji" aria-hidden="true">{{ item.emoji }}</span>{% endif %}
+    <span>
+      {% assign languages = "zh,en" | split: "," %}
+      {% for lang in languages %}
+        {% assign sentence = item[lang] | escape %}
+        <span class="i18n-{{ lang }}">{% if item.url %}{% assign label = item.link_text | default: item[lang] | escape %}{% capture link %}<a href="{{ item.url | relative_url }}">{{ label }}</a>{% endcapture %}{{ sentence | replace_first: label, link }}{% else %}{{ sentence }}{% endif %}</span>
+      {% endfor %}
+    </span>
   </div>
 </li>

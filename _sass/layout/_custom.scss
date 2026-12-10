@@ -26,6 +26,17 @@ html {
   }
 }
 
+.greedy-nav a[href],
+.author__urls a[href],
+.page__footer-follow a[href] {
+  color: var(--global-link-color);
+}
+
+a[href]:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 2px;
+}
+
 /* The archive partial underlines every link, which reads as noise at list
    density. Reserve the underline for hover and let titles carry weight. */
 .archive {
@@ -44,7 +55,7 @@ html {
   letter-spacing: -0.01em;
 
   a {
-    color: var(--global-text-color);
+    color: var(--global-link-color);
 
     &:hover {
       color: var(--global-link-color);

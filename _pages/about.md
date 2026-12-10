@@ -52,38 +52,41 @@ I’m currently a research intern at Tencent Ethereal Audio Lab. From October 20
 
 <div class="i18n-zh" markdown="1">
 
-- <i class="fa-solid fa-microscope fa-fw" aria-hidden="true"></i> **2026.9 – 至今** 上海创智学院 & 中国科学院自动化研究所，模式识别与智能系统
-- <i class="fa-solid fa-building-columns fa-fw" aria-hidden="true"></i> **2025.1 – 2025.5** 加州大学伯克利分校，访问学生
-- <i class="fa-solid fa-building-columns fa-fw" aria-hidden="true"></i> **2022.9 – 2026.6** 中国科学院大学，人工智能学院
-- <i class="fa-solid fa-school fa-fw" aria-hidden="true"></i> **2019.9 – 2022.6** 江苏省锡山高级中学
-{: .timeline-list .career-rail}
+- **2026.9 – 至今** {% include widgets/school-mark.html file="sii.png" %} 上海创智学院 & {% include widgets/school-mark.html file="casia.png" %} 中国科学院自动化研究所，模式识别与智能系统
+- **2025.1 – 2025.5** {% include widgets/school-mark.html file="berkeley.svg" %} 加州大学伯克利分校，访问学生
+- **2022.9 – 2026.6** {% include widgets/school-mark.html file="ucas.png" %} 中国科学院大学，人工智能学院
+- **2019.9 – 2022.6** <i class="fa-solid fa-school school-mark school-mark--glyph" aria-hidden="true"></i> 江苏省锡山高级中学
+{: .timeline-list .career-rail .education-rail}
 
 </div>
 
 <div class="i18n-en" markdown="1">
 
-- <i class="fa-solid fa-microscope fa-fw" aria-hidden="true"></i> **Sep 2026 – present** Shanghai Innovation Institute & Institute of Automation, CAS — Pattern Recognition and Intelligent Systems
-- <i class="fa-solid fa-building-columns fa-fw" aria-hidden="true"></i> **Jan 2025 – May 2025** University of California, Berkeley — visiting student
-- <i class="fa-solid fa-building-columns fa-fw" aria-hidden="true"></i> **Sep 2022 – Jun 2026** University of Chinese Academy of Sciences — School of Artificial Intelligence
-- <i class="fa-solid fa-school fa-fw" aria-hidden="true"></i> **Sep 2019 – Jun 2022** Xishan Senior High School of Jiangsu Province
-{: .timeline-list .career-rail}
+- **Sep 2026 – present** {% include widgets/school-mark.html file="sii.png" %} Shanghai Innovation Institute & {% include widgets/school-mark.html file="casia.png" %} Institute of Automation, CAS — Pattern Recognition and Intelligent Systems
+- **Jan 2025 – May 2025** {% include widgets/school-mark.html file="berkeley.svg" %} University of California, Berkeley — visiting student
+- **Sep 2022 – Jun 2026** {% include widgets/school-mark.html file="ucas.png" %} University of Chinese Academy of Sciences — School of Artificial Intelligence
+- **Sep 2019 – Jun 2022** <i class="fa-solid fa-school school-mark school-mark--glyph" aria-hidden="true"></i> Xishan Senior High School of Jiangsu Province
+{: .timeline-list .career-rail .education-rail}
 
 </div>
 
-## <span class="i18n-zh">工作经历</span><span class="i18n-en">Experience</span>
+## <span class="i18n-zh">实习经历</span><span class="i18n-en">Internships</span>
+{: #experience}
 
 <div class="i18n-zh" markdown="1">
 
-- <i class="fa-solid fa-building fa-fw" aria-hidden="true"></i> **2025.10 – 2026.8** 微软亚洲研究院，通用人工智能研究组
-- <i class="fa-solid fa-building fa-fw" aria-hidden="true"></i> **2025.6 – 2025.9** 字节跳动，TikTok
+- <i class="fa-solid fa-headphones fa-fw" aria-hidden="true"></i> **2026.12 – 至今** 腾讯天籁实验室，科研实习生
+- <i class="fa-brands fa-microsoft fa-fw" aria-hidden="true"></i> **2025.10 – 2026.8** 微软亚洲研究院，通用人工智能研究组
+- <i class="fa-brands fa-tiktok fa-fw" aria-hidden="true"></i> **2025.6 – 2025.9** 字节跳动，TikTok
 {: .timeline-list .career-rail}
 
 </div>
 
 <div class="i18n-en" markdown="1">
 
-- <i class="fa-solid fa-building fa-fw" aria-hidden="true"></i> **Oct 2025 – Aug 2026** Microsoft Research Asia — General Artificial Intelligence group
-- <i class="fa-solid fa-building fa-fw" aria-hidden="true"></i> **Jun 2025 – Sep 2025** ByteDance — TikTok
+- <i class="fa-solid fa-headphones fa-fw" aria-hidden="true"></i> **Dec 2026 – present** Tencent Ethereal Audio Lab — research intern
+- <i class="fa-brands fa-microsoft fa-fw" aria-hidden="true"></i> **Oct 2025 – Aug 2026** Microsoft Research Asia — General Artificial Intelligence group
+- <i class="fa-brands fa-tiktok fa-fw" aria-hidden="true"></i> **Jun 2025 – Sep 2025** ByteDance — TikTok
 {: .timeline-list .career-rail}
 
 </div>

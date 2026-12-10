@@ -55,11 +55,25 @@
   white-space: nowrap;
 }
 
+@font-face {
+  font-family: "News Emoji";
+  src: url("../fonts/news-emoji/news-emoji.woff2") format("woff2");
+  font-display: swap;
+}
+
+.news-item__emoji {
+  flex: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "News Emoji", sans-serif;
+}
+
 .news-item__body {
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
   font-size: 0.95em;
 
   a {
-    text-decoration: none;
+    text-decoration: underline;
 
     &:hover {
       text-decoration: underline;
