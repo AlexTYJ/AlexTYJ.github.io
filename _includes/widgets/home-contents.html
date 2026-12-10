@@ -1,0 +1,24 @@
+<nav class="home-contents" aria-labelledby="home-contents-title">
+<details open>
+<summary id="home-contents-title"><i class="fa-solid fa-list" aria-hidden="true"></i> <span class="i18n-zh">本页目录</span><span class="i18n-en">On this page</span></summary>
+<div markdown="1">
+
+* Table of contents
+{:toc .home-contents__links}
+
+</div>
+</details>
+</nav>
+<script>
+(function () {
+  var nav = document.querySelector(".home-contents");
+  var panel = nav.querySelector("details");
+  var wide = window.matchMedia("(min-width: 64em)");
+  function setLayout() { panel.open = wide.matches; }
+  setLayout();
+  wide.addEventListener("change", setLayout);
+  nav.addEventListener("click", function (event) {
+    if (!wide.matches && event.target.closest("a")) { panel.open = false; }
+  });
+})();
+</script>

@@ -56,3 +56,66 @@
     @keyframes career-progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   }
 }
+
+.home-contents {
+  margin-bottom: 1.25rem;
+  font-size: .875rem;
+  color: var(--global-text-color);
+
+  details {
+    border: 1px solid var(--global-border-color);
+    border-radius: .65rem;
+    background: var(--global-code-background-color);
+  }
+
+  summary {
+    padding: .6rem .8rem;
+    cursor: pointer;
+    font-weight: 650;
+  }
+
+  summary i {
+    color: var(--global-link-color);
+    margin-inline: .2em .35em;
+  }
+
+  .home-contents__links {
+    list-style: none;
+    margin: 0;
+    padding: .3rem .45rem .5rem;
+    border-top: 1px solid var(--global-border-color);
+  }
+
+  li { margin: 0; }
+
+  a {
+    display: block;
+    padding: .3rem .55rem;
+    color: var(--global-text-color);
+    border-radius: .3rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  a:hover, a:focus-visible {
+    background: var(--global-bg-color);
+    color: var(--global-link-color);
+    text-decoration: underline;
+  }
+}
+
+.page__content:has(.home-contents) h2 { scroll-margin-top: 5rem; }
+
+/* The single-page layout reserves two grid columns to the right of the text. */
+@media (min-width: 64em) {
+  .home-contents {
+    position: sticky;
+    top: 5rem;
+    float: right;
+    width: 23%;
+    margin-right: -27%;
+    margin-top: .1rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+}

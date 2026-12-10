@@ -8,6 +8,8 @@ redirect_from:
   - /about.html
 ---
 
+{% include widgets/home-contents.html %}
+
 <div class="i18n-zh" markdown="1">
 
 大家好，我是涂宇杰，出生于江苏无锡，现居上海。我是中国科学院自动化研究所与上海创智学院联合培养的博士生，师从[陈谐](https://chenxie95.github.io/)副教授和[张家俊](https://people.ucas.ac.cn/~jiajunzhang)研究员，主要研究语音识别。
@@ -32,7 +34,7 @@ I’m currently a research intern at Tencent Ethereal Audio Lab. From October 20
 
 {% include widgets/news.html %}
 
-## <span class="i18n-zh">代表性论文</span><span class="i18n-en">Selected publications</span>
+## <span class="i18n-zh">代表性工作</span><span class="i18n-en">Selected work</span>
 {: #selected-work}
 
 {% include widgets/featured-publications.html %}
