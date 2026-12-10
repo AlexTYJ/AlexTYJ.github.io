@@ -1,62 +1,3 @@
-/* The masthead uses the same blue and teal as the publications below it. */
-.speech-intro {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin: .8rem 0 1.3rem;
-  padding: clamp(1rem, 3vw, 2.25rem);
-  border: 1px solid var(--global-border-color);
-  border-radius: 1rem;
-  background: linear-gradient(110deg, var(--global-bg-color) 40%, rgba(39, 155, 151, .13));
-
-  h2#speech-title {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: clamp(1.35rem, 3vw, 2rem);
-    letter-spacing: -.035em;
-  }
-
-  p { max-width: 65%; margin: .45rem 0 .9rem; color: var(--global-text-color-light); }
-  a { font-weight: 650; font-size: .85em; text-underline-offset: .25em; }
-}
-
-.speech-intro__signal {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 2%;
-  width: 28%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.7%;
-  color: var(--accent-low-resource-speech);
-  opacity: .65;
-
-  i {
-    width: 2%;
-    height: var(--peak);
-    border-radius: 10px;
-    background: currentColor;
-    transition: transform .3s ease;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .speech-intro:hover .speech-intro__signal i:nth-child(3n) { transform: scaleY(.65); }
-  .speech-intro:hover .speech-intro__signal i:nth-child(3n + 1) { transform: scaleY(1.24); }
-}
-
-.research-bio summary {
-  cursor: pointer;
-  width: fit-content;
-  color: var(--global-link-color);
-  font-size: .88em;
-  font-weight: 600;
-}
-.research-bio[open] summary { margin-bottom: .8rem; }
 #selected-work { scroll-margin-top: 5rem; }
 
 .news-feed {
@@ -97,9 +38,6 @@
 }
 
 @media (max-width: 540px) {
-  .speech-intro__signal { width: 19%; opacity: .38; }
-  .speech-intro p { max-width: 80%; text-wrap: balance; }
-  .speech-intro h2 { max-width: 85%; }
   .widget-grid--areas { grid-template-columns: minmax(0, 1fr); }
 }
 
