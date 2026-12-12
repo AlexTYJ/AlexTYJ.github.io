@@ -88,7 +88,7 @@ window.siteIndex = [
     "zh": "教育经历",
     "url": "/#education",
     "kind": "section",
-    "words": "Shanghai Innovation Institute & Institute of Automation, CAS Pattern Recognition and Intelligent Systems 上海创智学院 & 中国科学院自动化研究所模式识别与智能系统 University of California, Berkeley visiting student 加州大学伯克利分校访问学生 University of Chinese Academy of Sciences School of Artificial Intelligence 中国科学院大学人工智能学院 Xishan Senior High School of Jiangsu Province 江苏省锡山高级中学"
+    "words": "Shanghai Innovation Institute & Institute of Automation, CAS Pattern Recognition and Intelligent Systems 上海创智学院 & 中国科学院自动化研究所模式识别与智能系统 University of California, Berkeley Visiting Student Computer Science Division 加州大学伯克利分校访问学生计算机学院（CS 专业） University of Chinese Academy of Sciences School of Artificial Intelligence 中国科学院大学人工智能学院 Xishan Senior High School of Jiangsu Province 江苏省锡山高级中学"
   },
   {
     "en": "Internships",

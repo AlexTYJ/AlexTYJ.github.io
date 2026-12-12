@@ -18,8 +18,11 @@ education:
         zh: 加州大学伯克利分校
         logo: berkeley.svg
         url: https://www.berkeley.edu/
-    detail_en: visiting student
-    detail_zh: 访问学生
+    role_en: Visiting Student
+    role_zh: 访问学生
+    detail_en: Computer Science Division
+    detail_zh: 计算机学院（CS 专业）
+    detail_url: https://eecs.berkeley.edu/cs/
   - start: 2022-09
     end: 2026-06
     institutions:

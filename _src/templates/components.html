@@ -98,6 +98,8 @@ href="{{ url }}"{% if url_zh %} data-href-zh="{{ url_zh }}"{% endif %} rel="nore
       </h3>
       {% if entry.detail_en is defined %}
       <p>
+        {%- if entry.role_en is defined -%}
+        {{ bi(entry.role_en, entry.role_zh) }} · {% endif -%}
         {%- if entry.detail_url is defined -%}
         <a {{ official_site(entry.detail_url, entry.get("detail_url_zh")) }}>{{ bi(entry.detail_en, entry.detail_zh) }}</a>
         {%- else -%}{{ bi(entry.detail_en, entry.detail_zh) }}{%- endif -%}

@@ -174,8 +174,8 @@ def write_index():
         words = ""
         if key in history:
             words = " ".join(
-                (entry["en"] + " " + entry.get("detail_en", "")).strip()
-                + " " + entry["zh"] + entry.get("detail_zh", "")
+                " ".join(filter(None, (entry["en"], entry.get("role_en"), entry.get("detail_en"))))
+                + " " + entry["zh"] + entry.get("role_zh", "") + entry.get("detail_zh", "")
                 for entry in history[key]
             )
         elif key == "about":
