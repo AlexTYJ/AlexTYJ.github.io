@@ -130,6 +130,15 @@ def prepare_history(history):
     return history
 
 
+def prepare_news(items):
+    for item in items:
+        item["date"] = str(item["date"])
+        period = datetime.strptime(item["date"][:7], "%Y-%m")
+        item["date_en"] = period.strftime("%b %Y")
+        item["date_zh"] = period.strftime("%Y.%m")
+    return sorted(items, key=lambda item: item["date"], reverse=True)
+
+
 def read_bio(lang):
     return render_md((CONTENT / f"about.{lang}.md").read_text())
 
@@ -225,7 +234,7 @@ history = prepare_history(read_data("history"))
 facts = read_data("funfacts")
 papers = load_papers()
 projects = read_data("projects")
-news = sorted(read_data("news"), key=lambda item: item["date"], reverse=True)
+news = prepare_news(read_data("news"))
 directory = read_data("directory")
 bios = {lang: read_bio(lang) for lang in ("en", "zh")}
 rendered = []

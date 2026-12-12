@@ -234,14 +234,26 @@ html[data-lang="zh"] body:not(.view-fun) .page-intro h1, html[data-lang="zh"] .e
 .resources small { margin: auto 0 auto 6px; color: var(--muted); }
 
 /* Fun Facts */
+@font-face {
+  font-family: "DM Serif Text";
+  src: url("../fonts/dm-serif-text.woff2") format("woff2");
+  font-display: swap;
+}
+.view-fun .page-intro { min-height: 150px; padding-block: 30px; }
+body.view-fun .page-intro h1 {
+  font-family: "DM Serif Text", Georgia, serif;
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
 .fun { --max: 1032px; }
-.view-fun .fun { padding-block: 8px 64px; }
+.view-fun .fun { padding-block: 8px 56px; }
 .fact {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
   column-gap: 20px;
-  padding-block: 27px;
+  padding-block: 23px;
 }
 .fact + .fact { border-top: 1px solid var(--hair); }
 .fact-icon {
@@ -256,26 +268,25 @@ html[data-lang="zh"] body:not(.view-fun) .page-intro h1, html[data-lang="zh"] .e
 .fact-icon .icon { width: 24px; height: 24px; stroke-width: 1.7; }
 .fact p {
   grid-column: 2 / -1;
-  line-height: 1.78;
-  font-size: 16.5px;
-  letter-spacing: -.01em;
+  font-size: 1.09375rem;
+  font-weight: 435;
+  line-height: 1.65;
+  letter-spacing: -.005em;
   text-wrap: pretty;
 }
-.fact .zh { letter-spacing: .01em; }
-.fact p.zh { line-height: 1.9; text-wrap: balance; }
+.fact p.zh { line-height: 1.8; letter-spacing: .01em; text-wrap: balance; }
 .fact:target .fact-icon { box-shadow: 0 0 0 1px var(--mizuasagi); }
 .game-title { white-space: nowrap; }
 .rank { display: inline-block; white-space: nowrap; color: var(--ink); font-weight: 650; }
 .rank img { display: inline-block; width: 2em; height: 2em; margin: -.4em -.07em -.4em -.18em; vertical-align: middle; }
 @media (max-width: 800px) {
-  .view-fun .fun { padding-block: 0 40px; }
-  .view-fun .page-intro { min-height: 122px; padding-block: 24px; }
-  .fact { grid-template-columns: 38px minmax(0, 1fr); column-gap: 13px; padding-block: 21px; }
+  .view-fun .fun { padding-block: 0 32px; }
+  .view-fun .page-intro { min-height: 102px; padding-block: 22px; }
+  .fact { grid-template-columns: 38px minmax(0, 1fr); column-gap: 13px; padding-block: 17px; }
   .fact-icon { width: 38px; height: 38px; }
   .fact-icon .icon { width: 20px; height: 20px; }
-  .fact p { font-size: 16px; line-height: 1.65; }
-  .fact p.zh { line-height: 1.8; }
-  .fact p.en { text-wrap: balance; }
+  .fact p { font-size: 1rem; line-height: 1.58; }
+  .fact p.zh { line-height: 1.72; }
 }
 .small-toc { font-size: 14px; color: var(--muted); gap: 8px 17px; flex-wrap: wrap; }
 

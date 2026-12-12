@@ -49,7 +49,7 @@
           <ol class="updates">
             {% for item in batch %}
             <li>
-              <time datetime="{{ item.date.isoformat() }}">{{ bi(item.date.strftime("%b %Y"), item.date.strftime("%Y.%m")) }}</time>
+              <time datetime="{{ item.date }}">{{ bi(item.date_en, item.date_zh) }}</time>
               <span class="emoji" aria-hidden="true">{{ item.emoji }}</span>
               <div>
               {% for lang in ["en", "zh"] %}
