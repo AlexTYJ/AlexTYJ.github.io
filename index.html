@@ -30,12 +30,12 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=a75b0e015531">
-<link rel="stylesheet" href="assets/css/visitors.css?v=e5ef1f943d39">  <link rel="stylesheet" href="assets/css/pages.css?v=4184e4a69cc2">
+  <link rel="stylesheet" href="assets/css/main.css?v=85c3b710a331">
+<link rel="stylesheet" href="assets/css/visitors.css?v=538ce5c7119d">  <link rel="stylesheet" href="assets/css/pages.css?v=4184e4a69cc2">
   <link rel="stylesheet" href="assets/css/dialogs.css?v=b9cb5398cce8">
-  <script defer src="assets/js/search-index.js"></script>
-  <script defer src="assets/js/site.js"></script>
-  <script defer src="assets/js/visitors.js" data-endpoint="https://alextyj-github-io.alextuyujie.workers.dev/visits"></script>
+  <script defer src="assets/js/search-index.js?v=6b351e39d46d"></script>
+  <script defer src="assets/js/site.js?v=a11adf24ec4e"></script>
+  <script defer src="assets/js/visitors.js?v=ea35c6c76edb" data-endpoint="https://alextyj-github-io.alextuyujie.workers.dev/visits"></script>
 </head>
 <body id="top" class="view-home" data-prefix="" data-route="/">
   <a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
@@ -122,12 +122,17 @@
     <canvas width="2160" height="1130" aria-hidden="true"></canvas>
   </div>
   <figcaption>
-    <span class="map-key"><span class="map-name"><span class="en" lang="en">Visitor map</span><span class="zh" lang="zh-CN">访客地图</span></span><span class="map-description"><span class="en" lang="en">Denser dots indicate more visits</span><span class="zh" lang="zh-CN">红点越密，访问越多</span></span></span>
-    <span class="map-status" aria-live="polite">
+    <span class="map-key">
+      <span class="map-name"><span class="en" lang="en">Visitor map</span><span class="zh" lang="zh-CN">访客地图</span></span>
+      <span class="visit-total" aria-live="polite" aria-atomic="true" hidden>
+        <span class="zh" lang="zh-CN">累计 </span><strong></strong> <span lang="en" class="en">visits</span><span class="zh" lang="zh-CN">次访问</span>
+      </span>
+    </span>
+    <span class="map-status">
       <span class="offline"><span class="en" lang="en">No data yet</span><span class="zh" lang="zh-CN">暂无数据</span></span>
-      <span class="empty"><span class="en" lang="en">No visits recorded yet</span><span class="zh" lang="zh-CN">暂无访问数据</span></span>
       <span class="available"><span class="en" lang="en">Approximate locations by IP</span><span class="zh" lang="zh-CN">根据 IP 估算大致位置</span></span>
     </span>
+    <span class="sr-only"><span class="en" lang="en">Denser dots indicate more visits</span><span class="zh" lang="zh-CN">红点越密，访问越多</span></span>
   </figcaption>
 </figure>
         </section>
@@ -244,40 +249,52 @@
           <span class="anchor-alias" id="教育经历education" aria-hidden="true"></span><h2 class="section-title"><span class="en" lang="en">Education</span><span class="zh" lang="zh-CN">教育经历</span></h2>
           <ol class="history">
   <li>
-    <div class="time-logo" aria-hidden="true">
-<img src="images/institutions/sii.png" alt="" width="32" height="32" loading="lazy"><img src="images/institutions/casia.png" alt="" width="32" height="32" loading="lazy">    </div>
+    <div class="time-logo">
+      <a href="https://www.sii.edu.cn/" rel="noreferrer" aria-label="Shanghai Innovation Institute" data-aria-zh="上海创智学院" tabindex="-1">
+<img src="images/institutions/sii.png" alt="" width="32" height="32" loading="lazy">
+      </a>
+      <a href="https://ia.cas.cn/" rel="noreferrer" aria-label="Institute of Automation, CAS" data-aria-zh="中国科学院自动化研究所" tabindex="-1">
+<img src="images/institutions/casia.png" alt="" width="32" height="32" loading="lazy">
+      </a>
+    </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">Shanghai Innovation Institute &amp; Institute of Automation, CAS</span><span class="zh" lang="zh-CN">上海创智学院 &amp; 中国科学院自动化研究所</span></h3>
-<p><span class="en" lang="en">Pattern Recognition and Intelligent Systems</span><span class="zh" lang="zh-CN">模式识别与智能系统</span></p>    </div>
+      <h3><a href="https://www.sii.edu.cn/" rel="noreferrer"><span class="en" lang="en">Shanghai Innovation Institute</span><span class="zh" lang="zh-CN">上海创智学院</span></a><span class="joint"> &amp; </span><a href="https://ia.cas.cn/" rel="noreferrer"><span class="en" lang="en">Institute of Automation, CAS</span><span class="zh" lang="zh-CN">中国科学院自动化研究所</span></a></h3>
+      <p><span class="en" lang="en">Pattern Recognition and Intelligent Systems</span><span class="zh" lang="zh-CN">模式识别与智能系统</span></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Sep 2026 – present</span><span class="zh" lang="zh-CN">2026.9 – 至今</span></div>
   </li>
   <li>
-    <div class="time-logo" aria-hidden="true">
-<img src="images/institutions/berkeley.svg" alt="" width="32" height="32" loading="lazy">    </div>
+    <div class="time-logo">
+      <a href="https://www.berkeley.edu/" rel="noreferrer" aria-label="University of California, Berkeley" data-aria-zh="加州大学伯克利分校" tabindex="-1">
+<img src="images/institutions/berkeley.svg" alt="" width="32" height="32" loading="lazy">
+      </a>
+    </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">University of California, Berkeley</span><span class="zh" lang="zh-CN">加州大学伯克利分校</span></h3>
-<p><span class="en" lang="en">visiting student</span><span class="zh" lang="zh-CN">访问学生</span></p>    </div>
+      <h3><a href="https://www.berkeley.edu/" rel="noreferrer"><span class="en" lang="en">University of California, Berkeley</span><span class="zh" lang="zh-CN">加州大学伯克利分校</span></a></h3>
+      <p><span class="en" lang="en">visiting student</span><span class="zh" lang="zh-CN">访问学生</span></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Jan 2025 – May 2025</span><span class="zh" lang="zh-CN">2025.1 – 2025.5</span></div>
   </li>
   <li>
-    <div class="time-logo" aria-hidden="true">
-<img src="images/institutions/ucas.png" alt="" width="32" height="32" loading="lazy">    </div>
+    <div class="time-logo">
+      <a href="https://english.ucas.edu.cn/" data-href-zh="https://www.ucas.edu.cn/" rel="noreferrer" aria-label="University of Chinese Academy of Sciences" data-aria-zh="中国科学院大学" tabindex="-1">
+<img src="images/institutions/ucas.png" alt="" width="32" height="32" loading="lazy">
+      </a>
+    </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">University of Chinese Academy of Sciences</span><span class="zh" lang="zh-CN">中国科学院大学</span></h3>
-<p><span class="en" lang="en">School of Artificial Intelligence</span><span class="zh" lang="zh-CN">人工智能学院</span></p>    </div>
+      <h3><a href="https://english.ucas.edu.cn/" data-href-zh="https://www.ucas.edu.cn/" rel="noreferrer"><span class="en" lang="en">University of Chinese Academy of Sciences</span><span class="zh" lang="zh-CN">中国科学院大学</span></a></h3>
+      <p><a href="https://ai.ucas.edu.cn/" rel="noreferrer"><span class="en" lang="en">School of Artificial Intelligence</span><span class="zh" lang="zh-CN">人工智能学院</span></a></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Sep 2022 – Jun 2026</span><span class="zh" lang="zh-CN">2022.9 – 2026.6</span></div>
   </li>
   <li>
-    <div class="time-logo" aria-hidden="true">
-<svg aria-hidden="true" focusable="false" class="icon icon-school" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 1 0-4 0v4" />
-  <path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" />
-  <path d="M18 5v17" />
-  <path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" />
-  <path d="M6 5v17" />
-  <circle cx="12" cy="9" r="2" /></svg>
+    <div class="time-logo">
+      <a href="http://www.jxshs.cn/" rel="noreferrer" aria-label="Xishan Senior High School of Jiangsu Province" data-aria-zh="江苏省锡山高级中学" tabindex="-1">
+<img src="images/institutions/xishan.jpg" alt="" width="32" height="32" loading="lazy">
+      </a>
     </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">Xishan Senior High School of Jiangsu Province</span><span class="zh" lang="zh-CN">江苏省锡山高级中学</span></h3>
+      <h3><a href="http://www.jxshs.cn/" rel="noreferrer"><span class="en" lang="en">Xishan Senior High School of Jiangsu Province</span><span class="zh" lang="zh-CN">江苏省锡山高级中学</span></a></h3>
     </div>
     <div class="time-range"><span class="en" lang="en">Sep 2019 – Jun 2022</span><span class="zh" lang="zh-CN">2019.9 – 2022.6</span></div>
   </li>
@@ -287,29 +304,39 @@
           <h2 class="section-title"><span class="en" lang="en">Internships</span><span class="zh" lang="zh-CN">实习经历</span></h2>
           <ol class="history">
   <li>
-    <div class="time-logo" aria-hidden="true">
-<img src="images/institutions/tencent.png" alt="" width="32" height="32" loading="lazy">    </div>
+    <div class="time-logo">
+      <a href="https://www.tencent.com/en-us/" data-href-zh="https://www.tencent.com/zh-cn/" rel="noreferrer" aria-label="Tencent" data-aria-zh="腾讯" tabindex="-1">
+<img src="images/institutions/tencent.png" alt="" width="32" height="32" loading="lazy">
+      </a>
+    </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">Tencent</span><span class="zh" lang="zh-CN">腾讯</span></h3>
-<p><span class="en" lang="en">Ethereal Audio Lab</span><span class="zh" lang="zh-CN">天籁实验室</span></p>    </div>
+      <h3><a href="https://www.tencent.com/en-us/" data-href-zh="https://www.tencent.com/zh-cn/" rel="noreferrer"><span class="en" lang="en">Tencent</span><span class="zh" lang="zh-CN">腾讯</span></a></h3>
+      <p><a href="https://tea-lab.tencent.com/" rel="noreferrer"><span class="en" lang="en">Ethereal Audio Lab</span><span class="zh" lang="zh-CN">天籁实验室</span></a></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Dec 2026 – present</span><span class="zh" lang="zh-CN">2026.12 – 至今</span></div>
   </li>
   <li>
-    <div class="time-logo" aria-hidden="true">
+    <div class="time-logo">
+      <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/" data-href-zh="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/?lang=zh-cn" rel="noreferrer" aria-label="Microsoft Research Asia" data-aria-zh="微软亚洲研究院" tabindex="-1">
 <span class="ms-logo"></span>
+      </a>
     </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">Microsoft Research Asia</span><span class="zh" lang="zh-CN">微软亚洲研究院</span></h3>
-<p><span class="en" lang="en">General Artificial Intelligence group</span><span class="zh" lang="zh-CN">通用人工智能研究组</span></p>    </div>
+      <h3><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/" data-href-zh="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/?lang=zh-cn" rel="noreferrer"><span class="en" lang="en">Microsoft Research Asia</span><span class="zh" lang="zh-CN">微软亚洲研究院</span></a></h3>
+      <p><a href="https://www.microsoft.com/en-us/research/group/general-artificial-intelligence/" rel="noreferrer"><span class="en" lang="en">General Artificial Intelligence group</span><span class="zh" lang="zh-CN">通用人工智能研究组</span></a></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Oct 2025 – Aug 2026</span><span class="zh" lang="zh-CN">2025.10 – 2026.8</span></div>
   </li>
   <li>
-    <div class="time-logo" aria-hidden="true">
+    <div class="time-logo">
+      <a href="https://www.bytedance.com/?locale=en" data-href-zh="https://www.bytedance.com/?locale=zh" rel="noreferrer" aria-label="ByteDance" data-aria-zh="字节跳动" tabindex="-1">
 <svg aria-hidden="true" focusable="false" class="icon icon-brand-tiktok" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
     </div>
     <div class="history-text">
-      <h3><span class="en" lang="en">ByteDance</span><span class="zh" lang="zh-CN">字节跳动</span></h3>
-<p><span class="en" lang="en">TikTok</span><span class="zh" lang="zh-CN">TikTok</span></p>    </div>
+      <h3><a href="https://www.bytedance.com/?locale=en" data-href-zh="https://www.bytedance.com/?locale=zh" rel="noreferrer"><span class="en" lang="en">ByteDance</span><span class="zh" lang="zh-CN">字节跳动</span></a></h3>
+      <p><a href="https://www.tiktok.com/about?lang=en" data-href-zh="https://www.tiktok.com/about?lang=zh-Hans" rel="noreferrer"><span class="en" lang="en">TikTok</span><span class="zh" lang="zh-CN">TikTok</span></a></p>
+    </div>
     <div class="time-range"><span class="en" lang="en">Jun 2025 – Sep 2025</span><span class="zh" lang="zh-CN">2025.6 – 2025.9</span></div>
   </li>
 </ol>

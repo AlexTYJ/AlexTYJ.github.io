@@ -72,20 +72,37 @@
 </article>
 {%- endmacro %}
 
+{% macro official_site(url, url_zh=none) -%}
+href="{{ url }}"{% if url_zh %} data-href-zh="{{ url_zh }}"{% endif %} rel="noreferrer"
+{%- endmacro %}
+
 {% macro time_rows(group) -%}
 <ol class="history">
 {% for entry in history[group] %}
   <li>
-    <div class="time-logo" aria-hidden="true">
-    {% if entry.logos is defined %}
-      {% for logo in entry.logos %}<img src="{{ link('/images/institutions/' + logo) }}" alt="" width="32" height="32" loading="lazy">{% endfor %}
-    {% elif entry.icon == "microsoft" %}<span class="ms-logo"></span>
-    {% else %}{{ icon(entry.icon) }}
-    {% endif %}
+    <div class="time-logo">
+      {% for org in entry.institutions %}
+      <a {{ official_site(org.url, org.get("url_zh")) }} aria-label="{{ org.en }}" data-aria-zh="{{ org.zh }}" tabindex="-1">
+        {% if org.logo is defined %}<img src="{{ link('/images/institutions/' + org.logo) }}" alt="" width="32" height="32" loading="lazy">
+        {% elif org.icon == "microsoft" %}<span class="ms-logo"></span>
+        {% else %}{{ icon(org.icon) }}
+        {% endif %}
+      </a>
+      {% endfor %}
     </div>
     <div class="history-text">
-      <h3>{{ bi(entry.en, entry.zh) }}</h3>
-      {% if entry.detail_en is defined %}<p>{{ bi(entry.detail_en, entry.detail_zh) }}</p>{% endif %}
+      <h3>
+        {%- for org in entry.institutions -%}
+          {% if not loop.first %}<span class="joint"> &amp; </span>{% endif %}<a {{ official_site(org.url, org.get("url_zh")) }}>{{ bi(org.en, org.zh) }}</a>
+        {%- endfor -%}
+      </h3>
+      {% if entry.detail_en is defined %}
+      <p>
+        {%- if entry.detail_url is defined -%}
+        <a {{ official_site(entry.detail_url, entry.get("detail_url_zh")) }}>{{ bi(entry.detail_en, entry.detail_zh) }}</a>
+        {%- else -%}{{ bi(entry.detail_en, entry.detail_zh) }}{%- endif -%}
+      </p>
+      {% endif %}
     </div>
     <div class="time-range">{{ bi(entry.dates_en, entry.dates_zh) }}</div>
   </li>

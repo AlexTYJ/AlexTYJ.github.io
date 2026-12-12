@@ -27,6 +27,10 @@
   }
 
   function translateControls() {
+    for (const link of all("a[data-href-zh]")) {
+      if (!link.dataset.hrefEn) link.dataset.hrefEn = link.getAttribute("href");
+      link.setAttribute("href", decide(link.dataset.hrefEn, link.dataset.hrefZh));
+    }
     for (const control of all("[data-aria-zh]")) {
       if (!control.dataset.ariaEn) control.dataset.ariaEn = control.getAttribute("aria-label");
       control.setAttribute("aria-label", decide(control.dataset.ariaEn, control.dataset.ariaZh));

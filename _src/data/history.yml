@@ -1,48 +1,75 @@
 education:
   - start: 2026-09
-    logos: [sii.png, casia.png]
-    en: Shanghai Innovation Institute & Institute of Automation, CAS
-    zh: 上海创智学院 & 中国科学院自动化研究所
+    institutions:
+      - en: Shanghai Innovation Institute
+        zh: 上海创智学院
+        logo: sii.png
+        url: https://www.sii.edu.cn/
+      - en: Institute of Automation, CAS
+        zh: 中国科学院自动化研究所
+        logo: casia.png
+        url: https://ia.cas.cn/
     detail_en: Pattern Recognition and Intelligent Systems
     detail_zh: 模式识别与智能系统
   - start: 2025-01
     end: 2025-05
-    logos: [berkeley.svg]
-    en: University of California, Berkeley
-    zh: 加州大学伯克利分校
+    institutions:
+      - en: University of California, Berkeley
+        zh: 加州大学伯克利分校
+        logo: berkeley.svg
+        url: https://www.berkeley.edu/
     detail_en: visiting student
     detail_zh: 访问学生
   - start: 2022-09
     end: 2026-06
-    logos: [ucas.png]
-    en: University of Chinese Academy of Sciences
-    zh: 中国科学院大学
+    institutions:
+      - en: University of Chinese Academy of Sciences
+        zh: 中国科学院大学
+        logo: ucas.png
+        url: https://english.ucas.edu.cn/
+        url_zh: https://www.ucas.edu.cn/
     detail_en: School of Artificial Intelligence
     detail_zh: 人工智能学院
+    detail_url: https://ai.ucas.edu.cn/
   - start: 2019-09
     end: 2022-06
-    icon: school
-    en: Xishan Senior High School of Jiangsu Province
-    zh: 江苏省锡山高级中学
+    institutions:
+      - en: Xishan Senior High School of Jiangsu Province
+        zh: 江苏省锡山高级中学
+        logo: xishan.jpg
+        url: http://www.jxshs.cn/
 
 experience:
   - start: 2026-12
-    logos: [tencent.png]
-    en: Tencent
-    zh: 腾讯
+    institutions:
+      - en: Tencent
+        zh: 腾讯
+        logo: tencent.png
+        url: https://www.tencent.com/en-us/
+        url_zh: https://www.tencent.com/zh-cn/
     detail_en: Ethereal Audio Lab
     detail_zh: 天籁实验室
+    detail_url: https://tea-lab.tencent.com/
   - start: 2025-10
     end: 2026-08
-    icon: microsoft
-    en: Microsoft Research Asia
-    zh: 微软亚洲研究院
+    institutions:
+      - en: Microsoft Research Asia
+        zh: 微软亚洲研究院
+        icon: microsoft
+        url: https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/
+        url_zh: https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/?lang=zh-cn
     detail_en: General Artificial Intelligence group
     detail_zh: 通用人工智能研究组
+    detail_url: https://www.microsoft.com/en-us/research/group/general-artificial-intelligence/
   - start: 2025-06
     end: 2025-09
-    icon: brand-tiktok
-    en: ByteDance
-    zh: 字节跳动
+    institutions:
+      - en: ByteDance
+        zh: 字节跳动
+        icon: brand-tiktok
+        url: https://www.bytedance.com/?locale=en
+        url_zh: https://www.bytedance.com/?locale=zh
     detail_en: TikTok
     detail_zh: TikTok
+    detail_url: https://www.tiktok.com/about?lang=en
+    detail_url_zh: https://www.tiktok.com/about?lang=zh-Hans

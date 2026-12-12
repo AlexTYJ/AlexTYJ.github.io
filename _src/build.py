@@ -59,7 +59,7 @@ def filename(url):
 
 
 @lru_cache
-def stylesheet_version(path):
+def asset_version(path):
     return sha256((ROOT / path.lstrip("/")).read_bytes()).hexdigest()[:12]
 
 
@@ -71,9 +71,9 @@ def link(ctx, route):
     href = ctx["prefix"] + filename(url.path)
     if url.query:
         href += "?" + url.query
-    elif url.path.startswith("/assets/css/") and url.path.endswith(".css"):
-        # Keep cached styles in sync with the markup that uses them.
-        href += "?v=" + stylesheet_version(url.path)
+    elif url.path.startswith(("/assets/css/", "/assets/js/")) and url.path.endswith((".css", ".js")):
+        # Keep cached styles and scripts in sync with the markup that uses them.
+        href += "?v=" + asset_version(url.path)
     if url.fragment:
         if url.path == ctx["route"]:
             return "#" + url.fragment
@@ -125,6 +125,7 @@ def prepare_history(history):
     for group in ("education", "experience"):
         for event in history[group]:
             for lang in ("en", "zh"):
+                event[lang] = " & ".join(org[lang] for org in event["institutions"])
                 event["dates_" + lang] = (month(event["start"], lang)
                                           + " – " + month(event.get("end"), lang))
     return history

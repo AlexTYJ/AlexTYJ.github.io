@@ -42,6 +42,15 @@
     if (!figure) return;
     cells = rows.filter(c => c && Number.isFinite(c.lon) && Math.abs(c.lon) <= 180 &&
       Number.isFinite(c.lat) && Math.abs(c.lat) <= 90 && Number.isSafeInteger(c.visits) && c.visits > 0);
+    // The map compresses dense clusters, so count the recorded visits before drawing.
+    const total = cells.reduce((sum, cell) => sum + cell.visits, 0);
+    if (rows.length !== cells.length || !Number.isSafeInteger(total)) return;
+    const counter = figure.querySelector(".visit-total");
+    if (counter) {
+      counter.querySelector("strong").textContent = total.toLocaleString("en-US");
+      counter.querySelector(".en").textContent = total === 1 ? "visit" : "visits";
+      counter.hidden = false;
+    }
     figure.dataset.state = cells.length ? "available" : "empty";
     draw();
     new MutationObserver(draw).observe(root, {attributes:true, attributeFilter:["data-theme"]});

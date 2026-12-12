@@ -22,14 +22,16 @@ html[data-theme="dark"] .visitor-map { --land: #426363; --red: #ff6a70; }
   flex-wrap: wrap;
 }
 .map-key::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
-.map-status > span { display: none; }
-[data-state="offline"] .offline, [data-state="empty"] .empty,
-[data-state="available"] .available { display: inline; }
+.map-key, .map-status, .visit-total { white-space: nowrap; }
+.visit-total { color: var(--ink); font-variant-numeric: tabular-nums; }
+.visit-total strong { color: var(--accent); font-weight: 700; font-size: 1.1em; }
+.map-status > span, [data-state="empty"] .map-status { display: none; }
+[data-state="offline"] .offline, [data-state="available"] .available { display: inline; }
 @media (max-width: 600px) {
   .visitor-map figcaption { padding: 8px 4px 4px; font-size: 11px; gap: 5px; }
 }
 
-.reading .map-name { display: none; }
+.reading .visitor-map:not([data-state="offline"]) .map-name { display: none; }
 .hero-grid #visitors { width: 100%; }
 .hero-grid .visitor-map {
   background: transparent;
@@ -39,8 +41,8 @@ html[data-theme="dark"] .visitor-map { --land: #426363; --red: #ff6a70; }
 }
 html[data-theme="dark"] .hero-grid .visitor-map { --land: #477371; }
 .hero-grid .visitor-map figcaption { justify-content: center; padding: 12px 0 0; font-size: 12px; }
-.hero-grid .map-status::before { content: "·"; margin-right: 8px; color: var(--muted); }
-.hero-grid .map-description, .hero-grid #visitors h2 {
+.hero-grid .map-status::before, .hero-grid .visit-total::before { content: "·"; margin-right: 8px; color: var(--muted); }
+.hero-grid #visitors h2 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -49,6 +51,9 @@ html[data-theme="dark"] .hero-grid .visitor-map { --land: #477371; }
   white-space: nowrap;
 }
 .visitor-map:is([data-state="empty"],[data-state="offline"]) .map-key::before { background: var(--land); }
+@media (max-width: 1120px) {
+  .hero-grid .visitor-map:not([data-state="offline"]) .map-name, .hero-grid .visit-total::before { display: none; }
+}
 @media (min-width: 761px) {
   .contents [data-section="visitors"] { display: none; }
 }

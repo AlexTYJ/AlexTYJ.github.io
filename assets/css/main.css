@@ -491,14 +491,21 @@ html[data-lang="zh"] .body-copy { line-height: 1.96; }
   color: #0d5661;
   transition: box-shadow .2s;
 }
-.history li:hover .time-logo { box-shadow: 0 0 0 5px var(--accent-wash); }
+.history li:is(:hover, :focus-within) .time-logo { box-shadow: 0 0 0 5px var(--accent-wash); }
+.time-logo a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
+.time-logo a + a { position: absolute; width: 25px; height: 25px; right: -9px; bottom: -3px; background: white; border: 1px solid #e5eaf4; }
 .time-logo img { width: 25px; height: 25px; object-fit: contain; }
+.time-logo img[src$="/xishan.jpg"] { width: 32px; height: 32px; border-radius: 50%; }
 .time-logo img[src$="/tencent.png"] { border-radius: 6px; }
-.time-logo img + img { position:absolute; width: 23px; height: 23px; padding: 2px; right: -9px; bottom: -3px; background: white; border-radius: 50%; border: 1px solid #e5eaf4; }
+.time-logo a + a img { width: 19px; height: 19px; }
 .time-logo .icon { width: 21px; height: 21px; }
 .icon-brand-tiktok { color: #101625; }
 .ms-logo { width: 9px; height: 9px; margin: -10px 10px 0 0; background:#f25022; box-shadow: 10px 0 #7fba00,0 10px #00a4ef,10px 10px #ffb900; }
 .history-text h3 { font-size: 16px; line-height: 1.5; font-weight: 625; letter-spacing: -.018em; }
+.history-text :is(h3, p) { text-wrap: balance; }
+.history-text h3 .zh { word-break: keep-all; }
+.history-text a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 25%, transparent); }
+.history-text a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .history-text p { margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .time-range { margin-top: 3px; white-space: nowrap; }
 
@@ -640,6 +647,9 @@ html[data-lang="zh"] .body-copy { line-height: 1.96; }
   html { scroll-padding-bottom: 105px; }
 }
 @media (max-width: 600px) {
+  .history-text h3 a { display: block; width: fit-content; max-width: 100%; }
+  .history-text .joint { display: none; }
+  .history-text h3 a + .joint + a { margin-top: 4px; }
   .featured-grid { grid-template-columns: 1fr; }
   .work-text { padding: 20px; }
   .work-visual { aspect-ratio: 2; }
