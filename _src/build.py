@@ -1,6 +1,7 @@
 """Build a portable static site. All paths are relative to this independent folder."""
 from datetime import date, datetime
 from functools import lru_cache
+from hashlib import sha256
 from html import unescape
 import io
 import json
@@ -57,6 +58,11 @@ def filename(url):
     return path
 
 
+@lru_cache
+def stylesheet_version(path):
+    return sha256((ROOT / path.lstrip("/")).read_bytes()).hexdigest()[:12]
+
+
 @pass_context
 def link(ctx, route):
     if not route.startswith("/") or route.startswith("//"):
@@ -65,6 +71,9 @@ def link(ctx, route):
     href = ctx["prefix"] + filename(url.path)
     if url.query:
         href += "?" + url.query
+    elif url.path.startswith("/assets/css/") and url.path.endswith(".css"):
+        # Keep cached styles in sync with the markup that uses them.
+        href += "?v=" + stylesheet_version(url.path)
     if url.fragment:
         if url.path == ctx["route"]:
             return "#" + url.fragment

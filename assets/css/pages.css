@@ -254,7 +254,13 @@ html[data-lang="zh"] body:not(.view-fun) .page-intro h1, html[data-lang="zh"] .e
   color: var(--accent);
 }
 .fact-icon .icon { width: 24px; height: 24px; stroke-width: 1.7; }
-.fact p { line-height: 1.78; font-size: 16.5px; letter-spacing: -.01em; text-wrap: pretty; }
+.fact p {
+  grid-column: 2 / -1;
+  line-height: 1.78;
+  font-size: 16.5px;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
 .fact .zh { letter-spacing: .01em; }
 .fact p.zh { line-height: 1.9; text-wrap: balance; }
 .fact:target .fact-icon { box-shadow: 0 0 0 1px var(--mizuasagi); }
