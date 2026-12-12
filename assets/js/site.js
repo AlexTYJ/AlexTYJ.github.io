@@ -45,7 +45,7 @@
 
   // Keep the reader at the same section when translated paragraphs reflow.
   $("#lang-toggle").addEventListener("click", () => {
-    const ref = all(".reading > section, .paper-entry, .project, .paper-page .body-copy")
+    const ref = all(".reading > section, .fact, .paper-entry, .project, .paper-page .body-copy")
       .find(item => !item.hidden && item.getBoundingClientRect().bottom > topbar.offsetHeight);
     const before = ref?.getBoundingClientRect().top;
     const keepPosition = ref && scrollY > topbar.offsetHeight;

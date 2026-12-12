@@ -47,8 +47,8 @@
   <script defer src="{{ link('/assets/js/search-index.js') }}"></script>
   <script defer src="{{ link('/assets/js/site.js') }}"></script>
   <script defer src="{{ link('/assets/js/visitors.js') }}" data-endpoint="{{ profile.get('visitors_api', '') }}"></script>
-  {% if template in ['projects', 'fun'] %}
-  <script defer src="{{ link('/assets/js/' + template + '.js') }}"></script>
+  {% if template == 'projects' %}
+  <script defer src="{{ link('/assets/js/projects.js') }}"></script>
   {% endif %}
 </head>
 <body id="top" class="view-{{ template }}" data-prefix="{{ prefix }}" data-route="{{ route }}">

@@ -1,0 +1,37 @@
+- id: animals
+  icon: paw-print
+  title: Animals
+  title_zh: 小动物
+  en: I love animals. I’ve adopted two stray dogs and rescued a stray cat.
+  zh: 我喜爱小动物，曾经收养过两只流浪狗，还救助过一只流浪猫。
+
+- id: gaming
+  icon: gamepad-2
+  title: Gaming
+  title_zh: 游戏
+  en: I’m into FPS games. I peaked at Ascendant on VALORANT’s China server.
+  zh: 我喜欢玩 FPS 游戏，《无畏契约》国服最高段位是超凡。
+  badge: ascendant.png
+  rank_en: Ascendant
+  rank_zh: 超凡
+
+- id: music
+  icon: music
+  title: Music
+  title_zh: 音乐
+  en: I love music. I passed the Shanghai Conservatory of Music’s Grade 10 piano exam for amateur musicians. In college, I conducted the undergraduate choir and served as its vice president.
+  zh: 我喜欢音乐，已通过上海音乐学院钢琴业余十级考试。大学期间，我曾担任本科合唱团指挥兼副团长。
+
+- id: travel
+  icon: plane
+  title: Travel
+  title_zh: 旅行
+  en: I love exploring new places. So far in 2026, I’ve traveled to five countries and regions.
+  zh: 我喜欢旅行。2026 年，我已经去过 5 个国家和地区。
+
+- id: table-tennis
+  icon: table-tennis
+  title: Table tennis
+  title_zh: 乒乓球
+  en: I’ve had semi-professional training in table tennis. My best finish was fifth in singles in my age group at the Jiangsu–Zhejiang–Shanghai Invitational.
+  zh: 我接受过半专业的乒乓球训练，最好成绩是江浙沪邀请赛同年龄组个人单打第五名。

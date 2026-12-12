@@ -28,6 +28,41 @@ window.siteIndex = [
     "words": ""
   },
   {
+    "en": "Animals",
+    "zh": "小动物",
+    "url": "/funfacts/#animals",
+    "kind": "section",
+    "words": "I love animals. I’ve adopted two stray dogs and rescued a stray cat. 我喜爱小动物，曾经收养过两只流浪狗，还救助过一只流浪猫。"
+  },
+  {
+    "en": "Gaming",
+    "zh": "游戏",
+    "url": "/funfacts/#gaming",
+    "kind": "section",
+    "words": "I’m into FPS games. I peaked at Ascendant on VALORANT’s China server. 我喜欢玩 FPS 游戏，《无畏契约》国服最高段位是超凡。"
+  },
+  {
+    "en": "Music",
+    "zh": "音乐",
+    "url": "/funfacts/#music",
+    "kind": "section",
+    "words": "I love music. I passed the Shanghai Conservatory of Music’s Grade 10 piano exam for amateur musicians. In college, I conducted the undergraduate choir and served as its vice president. 我喜欢音乐，已通过上海音乐学院钢琴业余十级考试。大学期间，我曾担任本科合唱团指挥兼副团长。"
+  },
+  {
+    "en": "Travel",
+    "zh": "旅行",
+    "url": "/funfacts/#travel",
+    "kind": "section",
+    "words": "I love exploring new places. So far in 2026, I’ve traveled to five countries and regions. 我喜欢旅行。2026 年，我已经去过 5 个国家和地区。"
+  },
+  {
+    "en": "Table tennis",
+    "zh": "乒乓球",
+    "url": "/funfacts/#table-tennis",
+    "kind": "section",
+    "words": "I’ve had semi-professional training in table tennis. My best finish was fifth in singles in my age group at the Jiangsu–Zhejiang–Shanghai Invitational. 我接受过半专业的乒乓球训练，最好成绩是江浙沪邀请赛同年龄组个人单打第五名。"
+  },
+  {
     "en": "About",
     "zh": "个人简介",
     "url": "/#about",

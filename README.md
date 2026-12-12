@@ -9,6 +9,7 @@
 | 中英文简介 | `_src/content/about.zh.md` 和 `_src/content/about.en.md` |
 | 联系方式、头像和访客服务地址 | `_src/data/profile.yml` |
 | 教育与实习 | `_src/data/history.yml` |
+| Fun Facts | `_src/data/funfacts.yml` |
 | 近期动态 | `_src/data/news.yml` |
 | 论文、摘要与首页代表性工作 | `_src/content/papers/`，其中 `featured_order` 控制代表性工作的顺序 |
 | 项目与离线统计 | `_src/data/projects.yml` 和 `_src/data/project_stats.yml` |
@@ -35,3 +36,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 [Worker 的 IP 地理信息](https://developers.cloudflare.com/workers/runtime-apis/request/) 只用于估算位置。应用数据库只存整度经纬网格和累计访问次数。无法定位的访问不记点。浏览器通过 sessionStorage 在同一标签页会话内去重，尊重 DNT 和 GPC。地图表现相对访问密度，密集区域的点数会压缩。访问次数不等同于独立访客人数，代理、网络出口和自动化流量都可能影响分布。
 
 配色参考 [NIPPON COLORS](https://nipponcolors.com/#mizuasagi) 的水浅葱、青碧和藍。
+
+Fun Facts 中的《无畏契约》超凡段位图标来自 [VALORANT-API](https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png)，版权归 Riot Games 所有。

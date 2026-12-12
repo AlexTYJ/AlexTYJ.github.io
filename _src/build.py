@@ -147,6 +147,9 @@ def write_index():
 
     for n in navigation:
         add(n["title"], n["title_zh"], n["url"], "page")
+    for fact in facts:
+        add(fact["title"], fact["title_zh"], "/funfacts/#" + fact["id"], "section",
+            fact["en"] + " " + fact["zh"])
     for s in sections:
         key = s["id"]
         words = ""
@@ -210,6 +213,7 @@ topics = read_data("categories")
 navigation = read_data("navigation")
 sections = read_data("sections")
 history = prepare_history(read_data("history"))
+facts = read_data("funfacts")
 papers = load_papers()
 projects = read_data("projects")
 news = sorted(read_data("news"), key=lambda item: item["date"], reverse=True)
@@ -227,7 +231,7 @@ env.globals.update(
     bi=bi, icon=icon, link=link, profile=profile, topics=topics, papers=papers,
     nav=navigation, sections=sections, history=history, projects=projects, news=news,
     bios=bios, directory=directory, today=date.today(), encode=lambda x: quote(x, safe=""),
-    nav_icons=["house", "book-open", "folder-git-2", "piano"],
+    nav_icons=["house", "book-open", "folder-git-2", "sparkles"],
 )
 env.filters["plain"] = text_only
 contact_files(profile)
@@ -239,8 +243,7 @@ save_page("/projects/", "projects", "Projects", "项目", "/projects/",
           stats=read_data("project_stats"),
           n_first=sum(p["role"] == "first" for p in projects),
           n_models=sum(len(p["models"]) + len(p["datasets"]) for p in projects))
-save_page("/funfacts/", "fun", "Fun Facts", "Fun Facts", "/funfacts/",
-          fun_intro=render_md((CONTENT / "funfacts.md").read_text()))
+save_page("/funfacts/", "fun", "Fun Facts", "Fun Facts", "/funfacts/", facts=facts)
 
 for i, paper in enumerate(papers):
     save_page(paper["permalink"], "paper", paper["title"], paper["title"], "/publications/",
