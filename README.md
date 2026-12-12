@@ -28,7 +28,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 地图只绘制统计服务返回的真实数据。未连接或无数据时显示空底图。地图数据来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)，使用 [world-atlas](https://github.com/topojson/world-atlas) 的陆地轮廓和 [d3-geo](https://github.com/d3/d3-geo) 的 Natural Earth I 投影。字体、图标和地图相关许可见 `assets/licenses/`。
 
-在 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 从 GitHub 导入此仓库，选择 `master` 分支，根目录填 `_visitor`，Worker 名称填 `yujie-visitor-map`，构建命令留空，部署命令用 `npx wrangler deploy`。也可以在 `_visitor` 目录运行 `npx wrangler login` 和 `npx wrangler deploy`。配置文件会创建 SQLite Durable Object。默认只接受来自 `https://alextyj.github.io` 的网页写入。自定义域名时同步调整 `_visitor/wrangler.jsonc` 的 `SITE_ORIGIN`。
+在 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 从 GitHub 导入此仓库，选择 `master` 分支，根目录用 `/`，Worker 名称填 `alextyj-github-io`，构建命令留空，部署命令用 `npx wrangler deploy`。也可以在仓库根目录运行 `npx wrangler login` 和 `npx wrangler deploy`。配置文件会创建 SQLite Durable Object。默认只接受来自 `https://alextyj.github.io` 的网页写入。自定义域名时同步调整根目录和 `_visitor/` 下两份 `wrangler.jsonc` 的 `SITE_ORIGIN`。
 
 将部署后的完整 HTTPS 地址加上 `/visits`，作为 `_src/data/profile.yml` 的 `visitors_api` 重新生成并发布。留空关闭采集。无需客户端密钥。直接访问接口使用 GET，只读不计数。
 

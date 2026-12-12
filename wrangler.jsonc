@@ -1,0 +1,12 @@
+{
+  "name": "alextyj-github-io",
+  "workers_dev": true,
+  "main": "_visitor/worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "vars": { "SITE_ORIGIN": "https://alextyj.github.io" },
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "MAP", "class_name": "VisitorMap" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitorMap"] }]
+}

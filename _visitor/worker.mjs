@@ -28,6 +28,9 @@ export class VisitorMap extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/" && request.method === "GET") {
+      return Response.json({service: "Yujie Tu visitor map", endpoint: "/visits"});
+    }
     if (url.pathname !== "/visits") return new Response(null, {status:404});
     const origin = request.headers.get("Origin");
     const allowed = env.SITE_ORIGIN.split(",").map(x => x.trim());
