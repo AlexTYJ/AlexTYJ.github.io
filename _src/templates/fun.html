@@ -4,9 +4,8 @@
   {{ title_block(title, title_zh) }}
   <div class="wrap fun" id="about-me">
     {% for fact in facts %}
-    <section id="{{ fact.id }}" class="fact" aria-labelledby="{{ fact.id }}-title">
+    <section id="{{ fact.id }}" class="fact" aria-label="{{ fact.title }}" data-aria-zh="{{ fact.title_zh }}">
       <span class="fact-icon">{{ icon(fact.icon) }}</span>
-      <h2 id="{{ fact.id }}-title">{{ bi(fact.title, fact.title_zh) }}</h2>
       {% for lang in ["en", "zh"] %}
       <p class="{{ lang }}" lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}">
         {%- if fact.badge is defined -%}
