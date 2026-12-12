@@ -60,7 +60,7 @@ window.siteIndex = [
     "zh": "乒乓球",
     "url": "/funfacts/#table-tennis",
     "kind": "section",
-    "words": "I’ve had semi-professional training in table tennis. My best finish was fifth in singles in my age group at the Jiangsu–Zhejiang–Shanghai Invitational. 我接受过半专业的乒乓球训练，最好成绩是江浙沪邀请赛同年龄组个人单打第五名。"
+    "words": "I’ve received professional training in table tennis. My best finish was fifth in singles in my age group at the Jiangsu–Zhejiang–Shanghai Invitational. 我接受过专业化的乒乓球训练，最好成绩是江浙沪邀请赛同年龄组个人单打第五名。"
   },
   {
     "en": "About",
