@@ -16,4 +16,4 @@ description: Yujie Tu (涂宇杰) researches speech recognition, including strea
 pubmed: https://pubmed.ncbi.nlm.nih.gov/?term=0009-0008-3156-4833%5Bauid%5D
 
 # Cloudflare Worker URL ending in /visits. Leave empty to disable data collection.
-visitors_api: ""
+visitors_api: "https://alextyj-github-io.alextuyujie.workers.dev/visits"
