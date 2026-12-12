@@ -151,7 +151,11 @@ def write_index():
         key = s["id"]
         words = ""
         if key in history:
-            words = " ".join(x["en"] + " " + x["zh"] for x in history[key])
+            words = " ".join(
+                (entry["en"] + " " + entry.get("detail_en", "")).strip()
+                + " " + entry["zh"] + entry.get("detail_zh", "")
+                for entry in history[key]
+            )
         elif key == "about":
             words = "Yujie Tu 涂宇杰 " + profile["email"] + " " + " ".join(
                 text_only(str(bio)) for bio in bios.values())

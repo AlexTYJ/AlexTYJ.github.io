@@ -53,14 +53,14 @@ window.siteIndex = [
     "zh": "教育经历",
     "url": "/#education",
     "kind": "section",
-    "words": "Shanghai Innovation Institute & Institute of Automation, CAS 上海创智学院 & 中国科学院自动化研究所 University of California, Berkeley 加州大学伯克利分校 University of Chinese Academy of Sciences 中国科学院大学 Xishan Senior High School of Jiangsu Province 江苏省锡山高级中学"
+    "words": "Shanghai Innovation Institute & Institute of Automation, CAS Pattern Recognition and Intelligent Systems 上海创智学院 & 中国科学院自动化研究所模式识别与智能系统 University of California, Berkeley visiting student 加州大学伯克利分校访问学生 University of Chinese Academy of Sciences School of Artificial Intelligence 中国科学院大学人工智能学院 Xishan Senior High School of Jiangsu Province 江苏省锡山高级中学"
   },
   {
     "en": "Internships",
     "zh": "实习经历",
     "url": "/#experience",
     "kind": "section",
-    "words": "Tencent Ethereal Audio Lab 腾讯天籁实验室 Microsoft Research Asia 微软亚洲研究院 ByteDance 字节跳动"
+    "words": "Tencent Ethereal Audio Lab 腾讯天籁实验室 Microsoft Research Asia General Artificial Intelligence group 微软亚洲研究院通用人工智能研究组 ByteDance TikTok 字节跳动TikTok"
   },
   {
     "en": "Visitor map",

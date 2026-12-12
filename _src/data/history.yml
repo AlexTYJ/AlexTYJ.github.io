@@ -27,11 +27,11 @@ education:
 
 experience:
   - start: 2026-12
-    icon: headphones
-    en: Tencent Ethereal Audio Lab
-    zh: 腾讯天籁实验室
-    detail_en: research intern
-    detail_zh: 科研实习生
+    logos: [tencent.png]
+    en: Tencent
+    zh: 腾讯
+    detail_en: Ethereal Audio Lab
+    detail_zh: 天籁实验室
   - start: 2025-10
     end: 2026-08
     icon: microsoft

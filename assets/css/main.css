@@ -485,6 +485,7 @@ html[data-lang="zh"] .body-copy { line-height: 1.96; }
 }
 .history li:hover .time-logo { box-shadow: 0 0 0 5px var(--accent-wash); }
 .time-logo img { width: 25px; height: 25px; object-fit: contain; }
+.time-logo img[src$="/tencent.png"] { border-radius: 6px; }
 .time-logo img + img { position:absolute; width: 23px; height: 23px; padding: 2px; right: -9px; bottom: -3px; background: white; border-radius: 50%; border: 1px solid #e5eaf4; }
 .time-logo .icon { width: 21px; height: 21px; }
 .icon-brand-tiktok { color: #101625; }
