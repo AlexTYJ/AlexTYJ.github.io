@@ -1,0 +1,48 @@
+education:
+  - start: 2026-09
+    logos: [sii.png, casia.png]
+    en: Shanghai Innovation Institute & Institute of Automation, CAS
+    zh: 上海创智学院 & 中国科学院自动化研究所
+    detail_en: Pattern Recognition and Intelligent Systems
+    detail_zh: 模式识别与智能系统
+  - start: 2025-01
+    end: 2025-05
+    logos: [berkeley.svg]
+    en: University of California, Berkeley
+    zh: 加州大学伯克利分校
+    detail_en: visiting student
+    detail_zh: 访问学生
+  - start: 2022-09
+    end: 2026-06
+    logos: [ucas.png]
+    en: University of Chinese Academy of Sciences
+    zh: 中国科学院大学
+    detail_en: School of Artificial Intelligence
+    detail_zh: 人工智能学院
+  - start: 2019-09
+    end: 2022-06
+    icon: school
+    en: Xishan Senior High School of Jiangsu Province
+    zh: 江苏省锡山高级中学
+
+experience:
+  - start: 2026-12
+    icon: headphones
+    en: Tencent Ethereal Audio Lab
+    zh: 腾讯天籁实验室
+    detail_en: research intern
+    detail_zh: 科研实习生
+  - start: 2025-10
+    end: 2026-08
+    icon: microsoft
+    en: Microsoft Research Asia
+    zh: 微软亚洲研究院
+    detail_en: General Artificial Intelligence group
+    detail_zh: 通用人工智能研究组
+  - start: 2025-06
+    end: 2025-09
+    icon: brand-tiktok
+    en: ByteDance
+    zh: 字节跳动
+    detail_en: TikTok
+    detail_zh: TikTok

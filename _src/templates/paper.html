@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "components.html" import venue, citation with context %}
+{% block main %}
+  <article class="paper-page wrap">
+    <header class="paper-heading">
+      <a class="crumb" href="{{ link('/publications/#group-' + paper.category) }}">{{ icon('library') }}{{ bi(topics[paper.category].title, topics[paper.category].title_zh) }}</a>
+      <h1>{{ paper.title }}</h1>
+      {{ venue(paper) }}
+      <div class="paper-resources">
+        {% set resource_icons = {'Code':'brand-github','Demo':'play','Dataset':'database','Documentation':'book-open','Models':'brand-huggingface','Microsoft Research':'flask-conical'} %}
+        {% for label, url in paper.resources.items() %}
+        <a class="resource" href="{{ url }}">{{ icon(resource_icons.get(label, 'file-text')) }}{{ label }}{% if label=='Code' and paper.key!='gigaspeech-3' %}<span class="sr-only"> · GitHub stars</span>{% endif %}</a>
+        {% endfor %}
+      </div>
+    </header>
+    <a class="paper-figure" data-image href="{{ link('/images/'+paper.figure) }}" aria-label="Enlarge figure" data-aria-zh="放大论文图示">
+      <img src="{{ link('/images/'+paper.figure) }}" fetchpriority="high" alt="{{ paper.title }}">
+    </a>
+    <div class="body-copy">
+      {% if paper.abstract_zh is defined %}
+      <div class="zh" lang="zh-CN"><p>{{ paper.abstract_zh }}</p></div>
+      <div class="en" lang="en">{{ paper.body }}</div>
+      {% else %}<div lang="en">{{ paper.body }}</div>{% endif %}
+    </div>
+    {{ citation(paper, true) }}
+    <details class="share">
+      <summary>{{ icon('share-2') }}{{ bi("Share on", "分享到") }}{{ icon("chevron-down") }}</summary>
+      {% set url = profile.url + paper.permalink %}
+      <div class="share-list">
+        <a href="https://bsky.app/intent/compose?text={{ url }}">{{ icon("brand-bluesky") }}Bluesky</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}">{{ icon("brand-facebook") }}Facebook</a>
+        <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ url }}">{{ icon("brand-linkedin") }}LinkedIn</a>
+        <a href="https://www.addtoany.com/add_to/mastodon?linkurl={{ encode(url) }}">{{ icon("brand-mastodon") }}Mastodon</a>
+        <a href="https://x.com/intent/post?text={{ url }}">{{ icon("brand-x") }}X (formerly Twitter)</a>
+      </div>
+    </details>
+    <nav class="neighbors" aria-label="Related papers" data-aria-zh="相邻论文">
+      {% if previous %}<a href="{{ link(previous.permalink) }}"><small>{{ bi("Previous", "上一页") }}</small>{{ previous.title }}</a>{% endif %}
+      {% if following %}<a class="next" href="{{ link(following.permalink) }}"><small>{{ bi("Next", "下一页") }}</small>{{ following.title }}</a>{% endif %}
+    </nav>
+  </article>
+  <dialog class="lightbox" id="figure" aria-label="Publication figure" data-aria-zh="论文图示">
+    <div class="dialog-body">
+      <button type="button" class="tool close" data-close aria-label="Close" data-aria-zh="关闭">{{ icon("x") }}</button>
+      <div class="zoom-area">
+        <button type="button" class="zoom" aria-pressed="false" aria-label="Zoom figure" data-aria-zh="缩放图示"><img loading="lazy" src="{{ link('/images/'+paper.figure) }}" alt="{{ paper.title }}"></button>
+      </div>
+    </div>
+  </dialog>
+{% endblock %}

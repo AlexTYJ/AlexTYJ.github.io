@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "components.html" import title_block, paper_entry with context %}
+{% block main %}
+  {% set subtitle %}
+    <span class="en">You can also find my articles on <a href="{{ profile.googlescholar }}">my Google Scholar profile</a>.</span>
+    <span class="zh" lang="zh-CN">也可以在 <a href="{{ profile.googlescholar }}">我的 Google Scholar 主页</a>查看这些工作。</span>
+  {% endset %}
+  {{ title_block(title, title_zh, subtitle) }}
+  <div class="wrap library">
+    <nav class="filters needs-js" aria-label="Filter publications" data-aria-zh="筛选论文">
+      <button type="button" data-filter="all" aria-pressed="true">{{ bi("All", "全部") }} <span>{{ papers|length }}</span></button>
+      <button type="button" data-filter="first" aria-pressed="false">{{ bi("First author","一作") }} <span>{{ papers|selectattr('featured_order','defined')|list|length }}</span></button>
+      {% set labels = {"low_resource_speech": ("Low-resource speech","低资源语音"), "multi_speaker_asr": ("Multi-speaker ASR","多说话人识别"), "speech_synthesis_translation": ("Synthesis & translation","合成与翻译")} %}
+      {% for key in topics %}
+      <button type="button" data-filter="{{ key }}" aria-pressed="false">{{ bi(*labels[key]) }}</button>
+      {% endfor %}
+    </nav>
+    {% for key, topic in topics.items() %}
+    {% set group = papers|selectattr('category','equalto',key)|list %}
+    <section class="paper-group" data-group="{{ key }}" id="group-{{ key }}">
+      <div class="group-heading">
+        <h2>{{ bi(topic.title, topic.title_zh) }}</h2>
+        <span class="count"><span data-count>{{ group|length }}</span> {{ bi("works", "篇") }}</span>
+      </div>
+      <p class="group-description">{{ bi(topic.description, topic.description_zh) }}</p>
+      {% for p in group %}{{ paper_entry(p) }}{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+{% endblock %}

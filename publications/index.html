@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Publications · Yujie Tu</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      try {
+        if (localStorage.getItem("yt-signal.lang") === "zh") {
+          root.dataset.lang = "zh";
+          root.lang = "zh-CN";
+        }
+        const preference = localStorage.getItem("yt-signal.theme");
+        if (preference === "dark" || (!preference && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          root.dataset.theme = "dark";
+        }
+      } catch {}
+    })();
+  </script>
+  <meta name="description" content="Yujie Tu (涂宇杰) researches speech recognition, including streaming and multi-speaker ASR and low-resource speech technologies.">
+  <meta property="og:title" content="Publications">
+  <meta property="og:description" content="涂宇杰 (Yujie Tu) 的学术主页 — 语音识别研究，聚焦多说话人、低资源与流式 ASR">
+  <meta property="og:image" content="https://AlexTYJ.github.io/images/profile-stage.jpg">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://AlexTYJ.github.io/publications/">
+  <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="Yujie Tu Feed">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/dialogs.css">
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/site.js"></script>
+  <script defer src="../assets/js/visitors.js" data-endpoint=""></script>
+</head>
+<body id="top" class="view-publications" data-prefix="../" data-route="/publications/">
+  <a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Yujie Tu"><svg class="brand-symbol" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#268785" d="M1 15 39 3 23 36l-6-14z"/><path fill="#66bab7" d="m17 22 22-19-25 16-2 13z"/><path fill="#0d5661" d="m12 32 5-10 3 6z"/></svg><span>Yujie Tu</span></a>
+      <nav class="primary" id="site-nav" aria-label="Main" data-aria-zh="主导航">
+        <a href="../index.html">
+          <svg aria-hidden="true" focusable="false" class="icon icon-house" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <span class="en" lang="en">Home</span><span class="zh" lang="zh-CN">首页</span>
+        </a>
+        <a href="../publications/index.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false" class="icon icon-book-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+          <span class="en" lang="en">Publications</span><span class="zh" lang="zh-CN">论文</span>
+        </a>
+        <a href="../projects/index.html">
+          <svg aria-hidden="true" focusable="false" class="icon icon-folder-git-2" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" />
+  <circle cx="13" cy="12" r="2" />
+  <path d="M18 19c-2.8 0-5-2.2-5-5v8" />
+  <circle cx="20" cy="19" r="2" /></svg>
+          <span class="en" lang="en">Projects</span><span class="zh" lang="zh-CN">项目</span>
+        </a>
+        <a href="../funfacts/index.html">
+          <svg aria-hidden="true" focusable="false" class="icon icon-piano" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 8c-1.4 0-2.6-.8-3.2-2A6.87 6.87 0 0 0 2 9v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8.5C22 9.6 20.4 8 18.5 8" />
+  <path d="M2 14h20" />
+  <path d="M6 14v4" />
+  <path d="M10 14v4" />
+  <path d="M14 14v4" />
+  <path d="M18 14v4" /></svg>
+          Fun Facts
+        </a>
+      </nav>
+      <div class="tools needs-js">
+        <button type="button" class="tool search-open" data-dialog="search" aria-label="Search site" data-aria-zh="搜索全站" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon icon-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg><kbd aria-hidden="true">⌘ K</kbd></button>
+        <button type="button" class="tool" id="theme-toggle" aria-label="Toggle dark mode" data-aria-zh="切换深色模式" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg aria-hidden="true" focusable="false" class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+        <button type="button" class="language" id="lang-toggle"><svg aria-hidden="true" focusable="false" class="icon icon-globe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+  <main id="main" tabindex="-1">
+  <div class="page-intro">
+  <div class="wrap">
+    <h1><span class="en" lang="en">Publications</span><span class="zh" lang="zh-CN">论文</span></h1>
+<div class="intro-note">    <span class="en">You can also find my articles on <a href="https://scholar.google.com/citations?user=Dw0wpBkAAAAJ&amp;hl=zh-CN">my Google Scholar profile</a>.</span>
+    <span class="zh" lang="zh-CN">也可以在 <a href="https://scholar.google.com/citations?user=Dw0wpBkAAAAJ&amp;hl=zh-CN">我的 Google Scholar 主页</a>查看这些工作。</span>
+</div>  </div>
+</div>
+  <div class="wrap library">
+    <nav class="filters needs-js" aria-label="Filter publications" data-aria-zh="筛选论文">
+      <button type="button" data-filter="all" aria-pressed="true"><span class="en" lang="en">All</span><span class="zh" lang="zh-CN">全部</span> <span>7</span></button>
+      <button type="button" data-filter="first" aria-pressed="false"><span class="en" lang="en">First author</span><span class="zh" lang="zh-CN">一作</span> <span>2</span></button>
+      <button type="button" data-filter="low_resource_speech" aria-pressed="false"><span class="en" lang="en">Low-resource speech</span><span class="zh" lang="zh-CN">低资源语音</span></button>
+      <button type="button" data-filter="multi_speaker_asr" aria-pressed="false"><span class="en" lang="en">Multi-speaker ASR</span><span class="zh" lang="zh-CN">多说话人识别</span></button>
+      <button type="button" data-filter="speech_synthesis_translation" aria-pressed="false"><span class="en" lang="en">Synthesis &amp; translation</span><span class="zh" lang="zh-CN">合成与翻译</span></button>
+    </nav>
+    <section class="paper-group" data-group="low_resource_speech" id="group-low_resource_speech">
+      <div class="group-heading">
+        <h2><span class="en" lang="en">Low-Resource Speech Technologies</span><span class="zh" lang="zh-CN">低资源语音技术</span></h2>
+        <span class="count"><span data-count>3</span> <span class="en" lang="en">works</span><span class="zh" lang="zh-CN">篇</span></span>
+      </div>
+      <p class="group-description"><span class="en" lang="en">Benchmarks, recognition and synthesis for languages, dialects, and communities that conventional evaluation leaves out.</span><span class="zh" lang="zh-CN">为常规评测长期忽视的语言、方言与人群，构建基准数据与识别、合成等语音技术。</span></p>
+<article class="paper-entry" data-first="no">
+  <a class="paper-thumb" href="../publication/2026-11-02-gigaspeech-3/index.html" aria-label="GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-11-02-gigaspeech-3.png" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-11-02-gigaspeech-3/index.html">GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2611.02476</i>, 2026</span>
+    <p>GigaSpeech 3 covers five Arabic dialects with about 10 million weakly transcribed segments and 39,000 hours of speech.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2611.02476"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="J. Liu, Y. Tu, Y. Yang, P. Wang, H. Wang, G. Lin, L. Liao, C. Zhang, Z. Gao, X. Li, Q. Cheng, X. Qiu, W.-Q. Zhang, G. Chen, K. Yu, and X. Chen. (2026). &#34;GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data.&#34; arXiv:2611.02476.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text">J. Liu, <b>Y. Tu</b>, Y. Yang, P. Wang, H. Wang, G. Lin, L. Liao, C. Zhang, Z. Gao, X. Li, Q. Cheng, X. Qiu, W.-Q. Zhang, G. Chen, K. Yu, and X. Chen. (2026). &quot;GigaSpeech 3: Scaling Multi-Dialect Arabic Speech Recognition with Weakly Labeled Data.&quot; <i>arXiv:2611.02476</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article><article class="paper-entry" data-first="yes">
+  <a class="paper-thumb" href="../publication/2026-06-27-gigaspeechbench/index.html" aria-label="GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-06-27-gigaspeechbench.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-06-27-gigaspeechbench/index.html">GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2606.28884</i>, 2026</span>
+    <p><strong>First-author work.</strong> GigaSpeechBench is a 680-hour, human-annotated, real-world ASR &amp; AST benchmark covering low-resource languages, Chinese dialects, English accents, vertical-domain terminology, and speech from older adults and children.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2606.28884"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/SpeechColab/GigaSpeechBench" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="Y. Tu, Y. Yang, T. Wang, Y. Zhu, G. Lin, M. Shao, H. Wang, J. Liu, Y. Fu, et al. (2026). &#34;GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark.&#34; arXiv preprint arXiv:2606.28884.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text"><b>Y. Tu</b>, Y. Yang, T. Wang, Y. Zhu, G. Lin, M. Shao, H. Wang, J. Liu, Y. Fu, et al. (2026). &quot;GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark.&quot; <i>arXiv preprint arXiv:2606.28884</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article><article class="paper-entry" data-first="no">
+  <a class="paper-thumb" href="../publication/2026-01-20-habibi-tts/index.html" aria-label="Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-01-20-habibi-tts.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-01-20-habibi-tts/index.html">Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2601.13802</i>, 2026</span>
+    <p>Habibi is a unified-dialectal Arabic TTS framework covering 12+ regional dialects. Our unified model matches or surpasses per-dialect specialized models and is highly competitive with ElevenLabs Eleven v3 (alpha).</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2601.13802"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/SWivid/Habibi-TTS" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="Y. Chen, J. Liu, Y. Tu, Z. Niu, Y. Liang, C. Qiang, C. Zhang, K. Yu, X. Chen. (2026). &#34;Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis.&#34; arXiv preprint arXiv:2601.13802.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text">Y. Chen, J. Liu, <b>Y. Tu</b>, Z. Niu, Y. Liang, C. Qiang, C. Zhang, K. Yu, X. Chen. (2026). &quot;Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis.&quot; <i>arXiv preprint arXiv:2601.13802</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article>    </section>
+    <section class="paper-group" data-group="multi_speaker_asr" id="group-multi_speaker_asr">
+      <div class="group-heading">
+        <h2><span class="en" lang="en">Multi-Speaker Speech Recognition</span><span class="zh" lang="zh-CN">多说话人语音识别</span></h2>
+        <span class="count"><span data-count>3</span> <span class="en" lang="en">works</span><span class="zh" lang="zh-CN">篇</span></span>
+      </div>
+      <p class="group-description"><span class="en" lang="en">Long-form and efficient ASR systems that unify transcription, speaker attribution, and practical deployment.</span><span class="zh" lang="zh-CN">把转写、说话人归属与实际部署统一起来的长音频高效语音识别系统。</span></p>
+<article class="paper-entry" data-first="yes">
+  <a class="paper-thumb" href="../publication/2026-09-03-vibevoice-asr-streaming/index.html" aria-label="VibeVoice-ASR-Streaming Technical Report" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-09-03-vibevoice-asr-streaming.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-09-03-vibevoice-asr-streaming/index.html">VibeVoice-ASR-Streaming Technical Report</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2609.02812</i>, 2026</span>
+    <p>VibeVoice-ASR-Streaming is one of the first LLM-based end-to-end approaches to streaming speaker-attributed ASR. By interleaving fixed-size audio chunks, a small amount of lookahead audio, and previous text, it produces "who said what" as speech arrives, with no separate diarization stage.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2609.02812"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/microsoft/VibeVoice" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="Y. Tu, Z. Peng, J. Yu, L. Dong, S. Xu, Y. Chang, W. Wang, Z. Wang, Z. Wang, Y. Xia, R. Yuan, J. Zhang, X. Chen, and F. Wei. (2026). &#34;VibeVoice-ASR-Streaming Technical Report.&#34; arXiv preprint arXiv:2609.02812.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text"><b>Y. Tu</b>, Z. Peng, J. Yu, L. Dong, S. Xu, Y. Chang, W. Wang, Z. Wang, Z. Wang, Y. Xia, R. Yuan, J. Zhang, X. Chen, and F. Wei. (2026). &quot;VibeVoice-ASR-Streaming Technical Report.&quot; <i>arXiv preprint arXiv:2609.02812</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article><article class="paper-entry" data-first="no">
+  <a class="paper-thumb" href="../publication/2026-07-23-vibevoice-asr-bitnet/index.html" aria-label="VibeVoice-ASR-BitNet Technical Report" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-07-23-vibevoice-asr-bitnet.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-07-23-vibevoice-asr-bitnet/index.html">VibeVoice-ASR-BitNet Technical Report</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2607.21075</i>, 2026</span>
+    <p>VibeVoice-ASR-BitNet compresses VibeVoice-ASR for real-time multilingual recognition on edge CPUs through heterogeneous quantization, custom SIMD kernels, and fused operators. It is 1.6-2.3x faster than Whisper.cpp at comparable model sizes.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2607.21075"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/microsoft/VibeASR.cpp" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="S. Xu, T. Song, S. Huang, Z. Peng, Y. Xia, Y. Tu, X. Huang, X. Wu, W. Wang, Y. Chang, J. Yu, L. Dong, and F. Wei. (2026). &#34;VibeVoice-ASR-BitNet Technical Report.&#34; arXiv preprint arXiv:2607.21075.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text">S. Xu, T. Song, S. Huang, Z. Peng, Y. Xia, <b>Y. Tu</b>, X. Huang, X. Wu, W. Wang, Y. Chang, J. Yu, L. Dong, and F. Wei. (2026). &quot;VibeVoice-ASR-BitNet Technical Report.&quot; <i>arXiv preprint arXiv:2607.21075</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article><article class="paper-entry" data-first="no">
+  <a class="paper-thumb" href="../publication/2026-01-26-vibevoice-asr/index.html" aria-label="VIBEVOICE-ASR Technical Report" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-01-26-vibevoice-asr.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-01-26-vibevoice-asr/index.html">VIBEVOICE-ASR Technical Report</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2601.18184</i>, 2026</span>
+    <p>VibeVoice-ASR is a general-purpose speech understanding framework that supports single-pass processing for up to 60 minutes of audio, unifying ASR, Speaker Diarization, and Timestamping into a single end-to-end generation task. It supports over 50 languages and natively handles code-switching.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2601.18184"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/microsoft/VibeVoice" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="Z. Peng, J. Yu, Y. Chang, Z. Wang, L. Dong, Y. Hao, Y. Tu, C. Yang, W. Wang, et al. (2026). &#34;VIBEVOICE-ASR Technical Report.&#34; arXiv preprint arXiv:2601.18184.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text">Z. Peng, J. Yu, Y. Chang, Z. Wang, L. Dong, Y. Hao, <b>Y. Tu</b>, C. Yang, W. Wang, et al. (2026). &quot;VIBEVOICE-ASR Technical Report.&quot; <i>arXiv preprint arXiv:2601.18184</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article>    </section>
+    <section class="paper-group" data-group="speech_synthesis_translation" id="group-speech_synthesis_translation">
+      <div class="group-heading">
+        <h2><span class="en" lang="en">Speech Synthesis, Translation and Other Speech Technologies</span><span class="zh" lang="zh-CN">语音合成、翻译和其他语音技术</span></h2>
+        <span class="count"><span data-count>1</span> <span class="en" lang="en">works</span><span class="zh" lang="zh-CN">篇</span></span>
+      </div>
+      <p class="group-description"><span class="en" lang="en">Speech translation and synthesis systems, and the evaluation protocols they need, alongside neighbouring speech technologies.</span><span class="zh" lang="zh-CN">语音翻译与合成系统，以及它们所需的评测方法，兼及相邻的语音技术方向。</span></p>
+<article class="paper-entry" data-first="no">
+  <a class="paper-thumb" href="../publication/2026-05-29-openstbench/index.html" aria-label="OpenSTBench: Beyond Semantic Evaluation for Speech Translation" tabindex="-1">
+    <img loading="lazy" src="../images/publications/2026-05-29-openstbench.webp" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="../publication/2026-05-29-openstbench/index.html">OpenSTBench: Beyond Semantic Evaluation for Speech Translation</a></h3>
+    <span class="venue"><span class="en" lang="en">Published in</span><span class="zh" lang="zh-CN">发表于</span> <i>arXiv preprint arXiv:2605.30792</i>, 2026</span>
+    <p>OpenSTBench is a unified multidimensional evaluation framework for speech translation, covering S2TT and S2ST systems in both offline and streaming settings. It jointly measures translation quality, speech quality, speaker preservation, emotion and paralinguistic fidelity, temporal consistency, and latency.</p>
+    <div class="inline-actions">
+      <a href="https://arxiv.org/abs/2605.30792"><svg aria-hidden="true" focusable="false" class="icon icon-file-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 18v-6" />
+  <path d="m9 15 3 3 3-3" /></svg><span class="en" lang="en">Download Paper</span><span class="zh" lang="zh-CN">下载论文</span></a>
+      <a href="https://github.com/sjtuayj/OpenSTBench" class="repo-link"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="sr-only"> stars</span></a>
+      <details class="reveal-citation">
+        <summary><svg aria-hidden="true" focusable="false" class="icon icon-quote" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg><span class="en" lang="en">Cite</span><span class="zh" lang="zh-CN">引用</span> <svg aria-hidden="true" focusable="false" class="icon icon-chevron-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="reference-box">
+  <div class="reference-actions">
+    <span><span class="en" lang="en">Recommended citation</span><span class="zh" lang="zh-CN">推荐引用</span></span>
+    <button class="copy-action needs-js" type="button" data-copy="Y. An, Y. Zhao, Y. Zhang, Q. Zheng, Y. Tu, K. Deng, K. Yu, and X. Chen. (2026). &#34;OpenSTBench: Beyond Semantic Evaluation for Speech Translation.&#34; arXiv preprint arXiv:2605.30792.">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy citation</span><span class="zh" lang="zh-CN">复制引用</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+  </div>
+  <p class="reference-text">Y. An, Y. Zhao, Y. Zhang, Q. Zheng, <b>Y. Tu</b>, K. Deng, K. Yu, and X. Chen. (2026). &quot;OpenSTBench: Beyond Semantic Evaluation for Speech Translation.&quot; <i>arXiv preprint arXiv:2605.30792</i>.</p>
+</div>
+      </details>
+    </div>
+  </div>
+</article>    </section>
+  </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-identity">
+          <a class="brand" href="../index.html"><svg class="brand-symbol" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#268785" d="M1 15 39 3 23 36l-6-14z"/><path fill="#66bab7" d="m17 22 22-19-25 16-2 13z"/><path fill="#0d5661" d="m12 32 5-10 3 6z"/></svg>Yujie Tu</a>
+          <span><span class="en" lang="en">Shanghai Innovation Institute</span><span class="zh" lang="zh-CN">上海创智学院</span> · <span class="en" lang="en">Shanghai</span><span class="zh" lang="zh-CN">上海</span></span>
+        </div>
+        <div class="footer-contact">
+          <span class="sr-only"><span class="en" lang="en">Follow</span><span class="zh" lang="zh-CN">关注</span></span>
+          <div class="socials">
+  <a href="mailto:alextuyujie@gmail.com"><svg aria-hidden="true" focusable="false" class="icon icon-mail" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span class="en" lang="en">Email</span><span class="zh" lang="zh-CN">电子邮件</span></a>
+  <a href="https://scholar.google.com/citations?user=Dw0wpBkAAAAJ&amp;hl=zh-CN"><svg aria-hidden="true" focusable="false" class="icon icon-brand-googlescholar" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a>
+  <a href="https://github.com/AlexTYJ"><svg aria-hidden="true" focusable="false" class="icon icon-brand-github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+  <a href="https://orcid.org/my-orcid?orcid=0009-0008-3156-4833"><svg aria-hidden="true" focusable="false" class="icon icon-brand-orcid" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>ORCID</a>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/?term=0009-0008-3156-4833%5Bauid%5D"><svg aria-hidden="true" focusable="false" class="icon icon-brand-pubmed" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.23 7.982l.006-1.005C7.846 1.417 5.096 0 5.096 0l.048 2.291C3.73 1.056 2.6 1.444 2.6 1.444l.118 15.307s4.218-1.796 5.428 5.505C10.238 13.535 21.401 24 21.401 24V9S10.52-.18 8.231 7.982zm9.79 9.941l-1.046-5.232-1.904 4.507h-.96l-1.72-4.301-1.046 5.04H9.321l2.093-9.39h.802l2.491 5.543 2.508-5.557h.869l2.075 9.39h-2.138z"/></svg>PubMed</a>
+</div>
+          <button class="contact-trigger needs-js" type="button" data-dialog="contact" aria-haspopup="dialog">
+  <svg aria-hidden="true" focusable="false" class="icon icon-qr-code" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1" />
+  <rect width="5" height="5" x="16" y="3" rx="1" />
+  <rect width="5" height="5" x="3" y="16" rx="1" />
+  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+  <path d="M21 21v.01" />
+  <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+  <path d="M3 12h.01" />
+  <path d="M12 3h.01" />
+  <path d="M12 16v.01" />
+  <path d="M16 12h1" />
+  <path d="M21 12v.01" />
+  <path d="M12 21v-1" /></svg><span class="en" lang="en">Contact card</span><span class="zh" lang="zh-CN">电子名片</span>
+</button>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Yujie Tu</span>
+        <span><span class="en" lang="en">Original site powered by</span><span class="zh" lang="zh-CN">原站由以下项目提供支持</span> <a href="https://jekyllrb.com">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/">Minimal Mistakes</a>.</span>
+        <span><span class="en" lang="en">Site last updated</span><span class="zh" lang="zh-CN">更新于</span> 2026-12-12</span>
+        <a href="../sitemap/index.html"><span class="en" lang="en">Sitemap</span><span class="zh" lang="zh-CN">站点地图</span></a>
+        <a href="../feed.xml"><svg aria-hidden="true" focusable="false" class="icon icon-rss" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" /></svg><span class="en" lang="en">Feed</span><span class="zh" lang="zh-CN">订阅</span></a>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="back-top needs-js" hidden aria-label="Back to top" data-aria-zh="回到顶部"><svg aria-hidden="true" focusable="false" class="icon icon-chevron-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg></button>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="dialog-body contact-sheet">
+      <button type="button" class="tool close" aria-label="Close" data-aria-zh="关闭" data-close><svg aria-hidden="true" focusable="false" class="icon icon-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+      <img src="../images/profile-stage.jpg" alt="" width="76" height="76" loading="lazy" class="mini-photo">
+      <h2 id="contact-title">Yujie Tu <span lang="zh-CN">涂宇杰</span></h2>
+      <p><span class="en" lang="en">Shanghai Innovation Institute</span><span class="zh" lang="zh-CN">上海创智学院</span> · <span class="en" lang="en">Shanghai</span><span class="zh" lang="zh-CN">上海</span></p>
+      <img src="../images/contact.svg" class="contact-code" width="202" height="202" alt="Yujie Tu vCard QR" loading="lazy">
+      <a class="mail-link" href="mailto:alextuyujie@gmail.com">alextuyujie@gmail.com</a>
+      <div class="sheet-actions">
+        <button class="copy-action needs-js" type="button" data-copy="alextuyujie@gmail.com">
+  <span class="copy-label"><svg aria-hidden="true" focusable="false" class="icon icon-copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span class="en" lang="en">Copy email</span><span class="zh" lang="zh-CN">复制邮箱</span></span>
+  <span class="copy-result"><svg aria-hidden="true" focusable="false" class="icon icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="en" lang="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span>
+</button>
+        <a href="../files/yujie-tu.vcf" download="Yujie Tu.vcf"><svg aria-hidden="true" focusable="false" class="icon icon-download" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></svg><span class="en" lang="en">Save contact</span><span class="zh" lang="zh-CN">保存联系人</span></a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="search" aria-label="Search site" data-aria-zh="搜索全站">
+    <div class="dialog-body">
+      <div class="search-head">
+        <svg aria-hidden="true" focusable="false" class="icon icon-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg>
+        <input type="search" id="search-query" role="combobox" aria-expanded="true" aria-controls="matches" aria-autocomplete="list" autocomplete="off" aria-label="Search pages, papers and projects" data-aria-zh="搜索页面、论文与项目" placeholder="Search pages, papers and projects" spellcheck="false">
+        <button type="button" class="tool" data-close aria-label="Close" data-aria-zh="关闭"><svg aria-hidden="true" focusable="false" class="icon icon-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+      </div>
+      <div id="matches" role="listbox" aria-label="Results" data-aria-zh="搜索结果"></div>
+      <p class="search-empty" hidden><span class="en" lang="en">No results found. Try another title or name.</span><span class="zh" lang="zh-CN">没有找到结果，请换个标题或人名。</span></p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+- id: about
+  en: About
+  zh: 个人简介
+- id: news
+  en: News
+  zh: 近期动态
+  legacy: 近期动态news
+- id: selected-work
+  en: Selected work
+  zh: 代表性工作
+- id: education
+  en: Education
+  zh: 教育经历
+  legacy: 教育经历education
+- id: experience
+  en: Internships
+  zh: 实习经历
+- id: visitors
+  en: Visitor map
+  zh: 访客地图

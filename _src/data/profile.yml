@@ -1,0 +1,19 @@
+avatar: profile-stage.jpg
+name: Yujie Tu
+location: Shanghai
+location_zh: 上海
+employer: Shanghai Innovation Institute
+employer_zh: 上海创智学院
+email: alextuyujie@gmail.com
+googlescholar: https://scholar.google.com/citations?user=Dw0wpBkAAAAJ&hl=zh-CN
+orcid: https://orcid.org/my-orcid?orcid=0009-0008-3156-4833
+github: AlexTYJ
+name_zh: 涂宇杰
+url: https://AlexTYJ.github.io
+description_zh: 涂宇杰 (Yujie Tu) 的学术主页 — 语音识别研究，聚焦多说话人、低资源与流式 ASR
+description: Yujie Tu (涂宇杰) researches speech recognition, including streaming and multi-speaker ASR and low-resource
+  speech technologies.
+pubmed: https://pubmed.ncbi.nlm.nih.gov/?term=0009-0008-3156-4833%5Bauid%5D
+
+# Cloudflare Worker URL ending in /visits. Leave empty to disable data collection.
+visitors_api: ""

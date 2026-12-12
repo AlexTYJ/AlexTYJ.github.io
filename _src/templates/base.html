@@ -1,0 +1,128 @@
+{% from "components.html" import logomark, socials, copy_control, contact_button with context %}
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if route == "/404.html" %}
+  <script>
+    if (location.protocol.startsWith("http")) {
+      const base = document.createElement("base");
+      base.href = "/";
+      document.head.append(base);
+    }
+  </script>
+  {% endif %}
+  <title>{{ title }}{% if route != '/' %} · {{ profile.name }}{% else %} · {{ profile.name_zh }}{% endif %}</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      try {
+        if (localStorage.getItem("yt-signal.lang") === "zh") {
+          root.dataset.lang = "zh";
+          root.lang = "zh-CN";
+        }
+        const preference = localStorage.getItem("yt-signal.theme");
+        if (preference === "dark" || (!preference && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          root.dataset.theme = "dark";
+        }
+      } catch {}
+    })();
+  </script>
+  <meta name="description" content="{{ paper.excerpt | plain if paper is defined else profile.description }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ paper.excerpt | plain if paper is defined else profile.description_zh }}">
+  <meta property="og:image" content="{{ profile.url }}/images/{{ paper.figure if paper is defined else profile.avatar }}">
+  <meta property="og:type" content="{{ 'article' if paper is defined else 'website' }}">
+  <link rel="canonical" href="{{ profile.url }}{{ route }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ link('/feed.xml') }}" title="Yujie Tu Feed">
+  <link rel="icon" type="image/svg+xml" href="{{ link('/images/favicon.svg') }}">
+  <link rel="preload" href="{{ link('/assets/fonts/dm-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ link('/assets/fonts/instrument.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ link('/assets/css/main.css') }}">
+  {% if template == "home" %}<link rel="stylesheet" href="{{ link('/assets/css/visitors.css') }}">{% endif %}
+  <link rel="stylesheet" href="{{ link('/assets/css/pages.css') }}">
+  <link rel="stylesheet" href="{{ link('/assets/css/dialogs.css') }}">
+  <script defer src="{{ link('/assets/js/search-index.js') }}"></script>
+  <script defer src="{{ link('/assets/js/site.js') }}"></script>
+  <script defer src="{{ link('/assets/js/visitors.js') }}" data-endpoint="{{ profile.get('visitors_api', '') }}"></script>
+  {% if template in ['projects', 'fun'] %}
+  <script defer src="{{ link('/assets/js/' + template + '.js') }}"></script>
+  {% endif %}
+</head>
+<body id="top" class="view-{{ template }}" data-prefix="{{ prefix }}" data-route="{{ route }}">
+  <a class="skip" href="#main">{{ bi("Skip to content", "跳到正文") }}</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ link('/') }}" aria-label="Yujie Tu">{{ logomark() }}<span>{{ profile.name }}</span></a>
+      <nav class="primary" id="site-nav" aria-label="Main" data-aria-zh="主导航">
+        {% for item in nav %}
+        <a href="{{ link(item.url) }}"{% if current == item.url %} aria-current="page"{% endif %}>
+          {{ icon(nav_icons[loop.index0]) }}
+          {{ bi(item.title, item.title_zh) if item.title != item.title_zh else item.title }}
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="tools needs-js">
+        <button type="button" class="tool search-open" data-dialog="search" aria-label="Search site" data-aria-zh="搜索全站" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">{{ icon("search") }}<kbd aria-hidden="true">⌘ K</kbd></button>
+        <button type="button" class="tool" id="theme-toggle" aria-label="Toggle dark mode" data-aria-zh="切换深色模式" aria-pressed="false">{{ icon("moon") }}{{ icon("sun") }}</button>
+        <button type="button" class="language" id="lang-toggle">{{ icon("globe") }}<span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+  <main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-identity">
+          <a class="brand" href="{{ link('/') }}">{{ logomark() }}{{ profile.name }}</a>
+          <span>{{ bi(profile.employer, profile.employer_zh) }} · {{ bi(profile.location, profile.location_zh) }}</span>
+        </div>
+        <div class="footer-contact">
+          <span class="sr-only">{{ bi("Follow", "关注") }}</span>
+          {{ socials() }}
+          {{ contact_button() }}
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© {{ today.year }} {{ profile.name }}</span>
+        <span>{{ bi("Original site powered by", "原站由以下项目提供支持") }} <a href="https://jekyllrb.com">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/">Minimal Mistakes</a>.</span>
+        <span>{{ bi("Site last updated", "更新于") }} {{ today.isoformat() }}</span>
+        <a href="{{ link('/sitemap/') }}">{{ bi("Sitemap","站点地图") }}</a>
+        <a href="{{ link('/feed.xml') }}">{{ icon("rss") }}{{ bi("Feed","订阅") }}</a>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="back-top needs-js" hidden aria-label="Back to top" data-aria-zh="回到顶部">{{ icon("chevron-up") }}</button>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="dialog-body contact-sheet">
+      <button type="button" class="tool close" aria-label="Close" data-aria-zh="关闭" data-close>{{ icon("x") }}</button>
+      <img src="{{ link('/images/' + profile.avatar) }}" alt="" width="76" height="76" loading="lazy" class="mini-photo">
+      <h2 id="contact-title">Yujie Tu <span lang="zh-CN">涂宇杰</span></h2>
+      <p>{{ bi(profile.employer, profile.employer_zh) }} · {{ bi(profile.location, profile.location_zh) }}</p>
+      <img src="{{ link('/images/contact.svg') }}" class="contact-code" width="202" height="202" alt="Yujie Tu vCard QR" loading="lazy">
+      <a class="mail-link" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <div class="sheet-actions">
+        {{ copy_control(profile.email, "Copy email", "复制邮箱") }}
+        <a href="{{ link('/files/yujie-tu.vcf') }}" download="Yujie Tu.vcf">{{ icon("download") }}{{ bi("Save contact", "保存联系人") }}</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="search" aria-label="Search site" data-aria-zh="搜索全站">
+    <div class="dialog-body">
+      <div class="search-head">
+        {{ icon("search") }}
+        <input type="search" id="search-query" role="combobox" aria-expanded="true" aria-controls="matches" aria-autocomplete="list" autocomplete="off" aria-label="Search pages, papers and projects" data-aria-zh="搜索页面、论文与项目" placeholder="Search pages, papers and projects" spellcheck="false">
+        <button type="button" class="tool" data-close aria-label="Close" data-aria-zh="关闭">{{ icon("x") }}</button>
+      </div>
+      <div id="matches" role="listbox" aria-label="Results" data-aria-zh="搜索结果"></div>
+      <p class="search-empty" hidden>{{ bi("No results found. Try another title or name.", "没有找到结果，请换个标题或人名。") }}</p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

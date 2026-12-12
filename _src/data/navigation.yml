@@ -1,0 +1,12 @@
+- title: Home
+  title_zh: 首页
+  url: /
+- title: Publications
+  title_zh: 论文
+  url: /publications/
+- title: Projects
+  title_zh: 项目
+  url: /projects/
+- title: Fun Facts
+  title_zh: Fun Facts
+  url: /funfacts/

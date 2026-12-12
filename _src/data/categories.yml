@@ -1,0 +1,18 @@
+low_resource_speech:
+  title: Low-Resource Speech Technologies
+  title_zh: 低资源语音技术
+  description: Benchmarks, recognition and synthesis for languages, dialects, and communities that conventional
+    evaluation leaves out.
+  description_zh: 为常规评测长期忽视的语言、方言与人群，构建基准数据与识别、合成等语音技术。
+multi_speaker_asr:
+  title: Multi-Speaker Speech Recognition
+  title_zh: 多说话人语音识别
+  description: Long-form and efficient ASR systems that unify transcription, speaker attribution, and practical
+    deployment.
+  description_zh: 把转写、说话人归属与实际部署统一起来的长音频高效语音识别系统。
+speech_synthesis_translation:
+  title: Speech Synthesis, Translation and Other Speech Technologies
+  title_zh: 语音合成、翻译和其他语音技术
+  description: Speech translation and synthesis systems, and the evaluation protocols they need, alongside neighbouring
+    speech technologies.
+  description_zh: 语音翻译与合成系统，以及它们所需的评测方法，兼及相邻的语音技术方向。

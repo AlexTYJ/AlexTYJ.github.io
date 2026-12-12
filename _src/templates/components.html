@@ -1,0 +1,100 @@
+{% macro logomark() -%}
+<svg class="brand-symbol" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#268785" d="M1 15 39 3 23 36l-6-14z"/><path fill="#66bab7" d="m17 22 22-19-25 16-2 13z"/><path fill="#0d5661" d="m12 32 5-10 3 6z"/></svg>
+{%- endmacro %}
+
+{% macro socials() -%}
+<div class="socials">
+  <a href="mailto:{{ profile.email }}">{{ icon("mail") }}{{ bi("Email", "电子邮件") }}</a>
+  <a href="{{ profile.googlescholar }}">{{ icon("brand-googlescholar") }}Google Scholar</a>
+  <a href="https://github.com/{{ profile.github }}">{{ icon("brand-github") }}GitHub</a>
+  <a href="{{ profile.orcid }}">{{ icon("brand-orcid") }}ORCID</a>
+  <a href="{{ profile.pubmed }}">{{ icon("brand-pubmed") }}PubMed</a>
+</div>
+{%- endmacro %}
+
+{% macro section_title(id) -%}
+{% set info = sections | selectattr("id", "equalto", id) | first %}
+{% if info.legacy is defined %}<span class="anchor-alias" id="{{ info.legacy }}" aria-hidden="true"></span>{% endif %}
+<h2 class="section-title">{{ bi(info.en, info.zh) }}</h2>
+{%- endmacro %}
+
+{% macro title_block(en, zh, subtitle="") -%}
+<div class="page-intro">
+  <div class="wrap">
+    <h1>{{ bi(en, zh) if en != zh else en }}</h1>
+    {% if subtitle %}<div class="intro-note">{{ subtitle }}</div>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro copy_control(content, en, zh) -%}
+<button class="copy-action needs-js" type="button" data-copy="{{ content }}">
+  <span class="copy-label">{{ icon("copy") }}{{ bi(en, zh) }}</span>
+  <span class="copy-result">{{ icon("check") }}{{ bi("Copied", "已复制") }}</span>
+</button>
+{%- endmacro %}
+
+{% macro citation(paper, details=false) -%}
+<div class="reference-box">
+  <div class="reference-actions">
+    <span>{{ bi("Recommended citation", "推荐引用") }}</span>
+    {{ copy_control(paper.plain_citation, "Copy citation", "复制引用") }}
+  </div>
+  <p class="reference-text">{{ paper.citation | safe }}</p>
+  {% if details %}<a class="download-link" href="{{ paper.paperurl }}">{{ icon("file-down") }}{{ bi("Download Paper","下载论文") }}</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro venue(paper) -%}
+<span class="venue">{{ bi("Published in", "发表于") }} <i>{{ paper.venue }}</i>, {{ paper.date.year }}</span>
+{%- endmacro %}
+
+{% macro paper_entry(paper) -%}
+<article class="paper-entry" data-first="{{ 'yes' if paper.featured_order is defined else 'no' }}">
+  <a class="paper-thumb" href="{{ link(paper.permalink) }}" aria-label="{{ paper.title }}" tabindex="-1">
+    <img loading="lazy" src="{{ link('/images/' + paper.figure) }}" alt="">
+  </a>
+  <div class="paper-summary">
+    <h3><a href="{{ link(paper.permalink) }}">{{ paper.title }}</a></h3>
+    {{ venue(paper) }}
+    <p>{{ paper.excerpt | safe }}</p>
+    <div class="inline-actions">
+      <a href="{{ paper.paperurl }}">{{ icon("file-down") }}{{ bi("Download Paper", "下载论文") }}</a>
+      {% if paper.resources.Code is defined and paper.key != 'gigaspeech-3' %}
+      <a href="{{ paper.resources.Code }}" class="repo-link">{{ icon("brand-github") }}GitHub<span class="sr-only"> stars</span></a>
+      {% endif %}
+      <details class="reveal-citation">
+        <summary>{{ icon("quote") }}{{ bi("Cite", "引用") }} {{ icon("chevron-down") }}</summary>
+        {{ citation(paper) }}
+      </details>
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro time_rows(group) -%}
+<ol class="history">
+{% for entry in history[group] %}
+  <li>
+    <div class="time-logo" aria-hidden="true">
+    {% if entry.logos is defined %}
+      {% for logo in entry.logos %}<img src="{{ link('/images/institutions/' + logo) }}" alt="" width="32" height="32" loading="lazy">{% endfor %}
+    {% elif entry.icon == "microsoft" %}<span class="ms-logo"></span>
+    {% else %}{{ icon(entry.icon) }}
+    {% endif %}
+    </div>
+    <div class="history-text">
+      <h3>{{ bi(entry.en, entry.zh) }}</h3>
+      {% if entry.detail_en is defined %}<p>{{ bi(entry.detail_en, entry.detail_zh) }}</p>{% endif %}
+    </div>
+    <div class="time-range">{{ bi(entry.dates_en, entry.dates_zh) }}</div>
+  </li>
+{% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro contact_button() -%}
+<button class="contact-trigger needs-js" type="button" data-dialog="contact" aria-haspopup="dialog">
+  {{ icon("qr-code") }}{{ bi("Contact card", "电子名片") }}
+</button>
+{%- endmacro %}

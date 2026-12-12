@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "components.html" import title_block with context %}
+{% block main %}
+  {{ title_block(title, title_zh) }}
+  <div class="wrap projects">
+    <section class="metrics" aria-label="Project statistics" data-aria-zh="项目数据">
+      <div>
+        <h2>{{ icon("brand-github") }}{{ bi("GitHub stars across my projects", "参与项目 GitHub Stars") }}</h2>
+        <strong id="total-stars">{{ "{:,}".format(stats.stars) }}</strong>
+        <p>{{ bi(projects|length ~ " projects I contributed to — " ~ n_first ~ " as first author, " ~ (projects|length - n_first) ~ " as a contributing author", projects|length ~ " 个参与项目 · 含一作 " ~ n_first ~ " 项与非一作 " ~ (projects|length - n_first) ~ " 项") }}</p>
+      </div>
+      <div>
+        <h2>{{ icon("brand-huggingface") }}{{ bi("Hugging Face downloads", "Hugging Face 下载量") }}</h2>
+        <strong id="total-downloads">{{ "{:,}".format(stats.hf_downloads) }}</strong>
+        <p>{{ bi(n_models ~ " models and datasets — trailing 30 days", n_models ~ " 个模型与数据集 · 近 30 天") }}</p>
+      </div>
+    </section>
+    <p class="stats-note">{{ bi("GitHub and Hugging Face statistics use a snapshot from " ~ stats.as_of.strftime("%d %B %Y") ~ " when live data is unavailable.", "数据来自 GitHub 与 Hugging Face API，页面打开时实时获取；获取失败时回落到 " ~ stats.as_of.year ~ " 年 " ~ stats.as_of.month ~ " 月 " ~ stats.as_of.day ~ " 日的快照。") }}</p>
+    <nav class="filters needs-js" aria-label="Filter projects" data-aria-zh="筛选项目">
+      <button type="button" data-filter="all" aria-pressed="true">{{ bi("All", "全部") }} <span>{{ projects|length }}</span></button>
+      <button type="button" data-filter="first" aria-pressed="false">{{ bi("First author", "一作") }} <span>{{ n_first }}</span></button>
+      <button type="button" data-filter="co" aria-pressed="false">{{ bi("Contributor", "参与") }} <span>{{ projects|length - n_first }}</span></button>
+    </nav>
+    <div class="project-list">
+    {% for project in projects %}
+      <article class="project" id="{{ project.id }}" data-repo="{{ project.repo }}" data-role="{{ project.role }}">
+        <time datetime="{{ project.date }}">{{ project.date }}</time>
+        <div class="project-main">
+          <div class="project-line">
+            <h2><a href="https://github.com/{{ project.repo }}">{{ project.repo }}</a></h2>
+            <span class="role-tag">{{ bi("First author", "一作") if project.role == "first" else bi("Contributor", "参与") }}</span>
+          </div>
+          <p>{{ bi(project.desc_en, project.desc_zh) }}</p>
+          <div class="resources">
+            <a href="https://github.com/{{ project.repo }}">{{ icon("star") }}<span data-stars>GitHub stars</span></a>
+            <a href="https://github.com/{{ project.repo }}">{{ icon("git-fork") }}<span data-forks>GitHub forks</span></a>
+            {% if project.arxiv is defined %}
+            <a href="https://arxiv.org/abs/{{ project.arxiv }}">{{ icon("file-text") }}arXiv {{ project.arxiv }}</a>
+            {% endif %}
+            {% for model in project.models %}
+            <a href="https://huggingface.co/{{ model }}" data-hf="models/{{ model }}">{{ icon("brand-huggingface") }}<span class="sr-only">Hugging Face model </span>{{ model.split('/')[-1] }}</a>
+            {% endfor %}
+            {% for dataset in project.datasets %}
+            <a href="https://huggingface.co/datasets/{{ dataset }}" data-hf="datasets/{{ dataset }}">{{ icon("database") }}<span class="sr-only">Hugging Face dataset </span>{{ dataset.split('/')[-1] }}</a>
+            {% endfor %}
+            {% if project.note_en is defined %}<small>{{ bi(project.note_en, project.note_zh) }}</small>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+{% endblock %}

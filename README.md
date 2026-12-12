@@ -1,96 +1,37 @@
-# Academic Pages
-**Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
+# Yujie Tu · 涂宇杰
 
-![Academic Pages template example](images/themes/homepage-light.png "Academic Pages template example")
+[个人主页](https://alextyj.github.io/) 的静态网站。默认英文，支持中文和深色模式。根目录的 `index.html` 可以直接打开。GitHub Pages 使用 `.nojekyll` 发布生成好的文件。
 
-# Getting Started
+## 编辑内容
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your public repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+| 内容 | 文件 |
+| --- | --- |
+| 中英文简介 | `_src/content/about.zh.md` 和 `_src/content/about.en.md` |
+| 联系方式、头像和访客服务地址 | `_src/data/profile.yml` |
+| 教育与实习 | `_src/data/history.yml` |
+| 近期动态 | `_src/data/news.yml` |
+| 论文、摘要与首页代表性工作 | `_src/content/papers/`，其中 `featured_order` 控制代表性工作的顺序 |
+| 项目与离线统计 | `_src/data/projects.yml` 和 `_src/data/project_stats.yml` |
+| 模板、样式和交互 | `_src/templates/`、`assets/css/` 和 `assets/js/` |
 
-See more info at https://academicpages.github.io/
+修改内容后在项目根目录运行以下命令，提交源码和重新生成的页面。
 
-## Running locally
-
-When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-
-### Using a different IDE
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    If you see error `Unable to locate package ruby-bundler`, `Unable to locate package nodejs `, run the following:
-    ```bash
-    sudo apt update && sudo apt upgrade -y
-    ```
-    then try run `sudo apt install ruby-dev ruby-bundler nodejs` again.
-
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-
-    If you see file permission error like `Fetching bundler-2.6.3.gem ERROR:  While executing gem (Gem::FilePermissionError) You don't have write permissions for the /var/lib/gems/3.2.0 directory.` or `Bundler::PermissionError: There was an error while trying to write to /usr/local/bin.`
-    Install Gems Locally (Recommended):
-    ```bash
-    bundle config set --local path 'vendor/bundle'
-    ```
-    then try run `bundle install` again. If succeeded, you should see a folder called `vendor` and `.bundle`.
-
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change to Markdown (*.md) and HTML files, while changes to the core template and configuration (i.e., `_config.yml`) will require stoping and restarting Jekyll.
-    You may also try `bundle exec jekyll serve -l -H localhost` to ensure jekyll to use specific dependencies on your own local machine.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-## Using Docker
-
-Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
-
-You can build and execute the container by running the following command in the repository:
-
-```bash
-chmod -R 777 .
-docker compose up
+```sh
+python3 -m pip install -r _src/requirements.txt
+python3 _src/build.py
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-You should now be able to access the website from `localhost:4000`.
+浏览器打开 [本地首页](http://127.0.0.1:8000/)。原 Academic Pages 版本保留在 [c110439](https://github.com/AlexTYJ/AlexTYJ.github.io/tree/c1104392ecd4c6045a301ddaf912d6a0eaf52fe1)。旧版 Jekyll 模板不参与新版生成。
 
-### Using the DevContainer in VS Code
+## 访客地图
 
-If you are using [Visual Studio Code](https://code.visualstudio.com/) you can use the [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) that comes with this Repository. Normally VS Code detects that a development coontainer configuration is available and asks you if you want to use the container. If this doesn't happen you can manually start the container by **F1->DevContainer: Reopen in Container**. This restarts your VS Code in the container and automatically hosts your academic page locally on http://localhost:4000. All changes will be updated live to that page after a few seconds.
+地图只绘制统计服务返回的真实数据。未连接或无数据时显示空底图。地图数据来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)，使用 [world-atlas](https://github.com/topojson/world-atlas) 的陆地轮廓和 [d3-geo](https://github.com/d3/d3-geo) 的 Natural Earth I 投影。字体、图标和地图相关许可见 `assets/licenses/`。
 
-# Maintenance
+在 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 从 GitHub 导入此仓库，选择 `master` 分支，根目录填 `_visitor`，Worker 名称填 `yujie-visitor-map`，构建命令留空，部署命令用 `npx wrangler deploy`。也可以在 `_visitor` 目录运行 `npx wrangler login` 和 `npx wrangler deploy`。配置文件会创建 SQLite Durable Object。默认只接受来自 `https://alextyj.github.io` 的网页写入。自定义域名时同步调整 `_visitor/wrangler.jsonc` 的 `SITE_ORIGIN`。
 
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+将部署后的完整 HTTPS 地址加上 `/visits`，作为 `_src/data/profile.yml` 的 `visitors_api` 重新生成并发布。留空关闭采集。无需客户端密钥。直接访问接口使用 GET，只读不计数。
 
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
+[Worker 的 IP 地理信息](https://developers.cloudflare.com/workers/runtime-apis/request/) 只用于估算位置。应用数据库只存整度经纬网格和累计访问次数。无法定位的访问不记点。浏览器通过 sessionStorage 在同一标签页会话内去重，尊重 DNT 和 GPC。地图表现相对访问密度，密集区域的点数会压缩。访问次数不等同于独立访客人数，代理、网络出口和自动化流量都可能影响分布。
 
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
-
----
-<div align="center">
-    
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
-[![GitHub contributors](https://img.shields.io/github/contributors/academicpages/academicpages.github.io.svg)](https://github.com/academicpages/academicpages.github.io/graphs/contributors)
-[![GitHub release](https://img.shields.io/github/v/release/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/academicpages/academicpages.github.io?color=blue)](https://github.com/academicpages/academicpages.github.io/blob/master/LICENSE)
-
-[![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
-[![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
-</div>
+配色参考 [NIPPON COLORS](https://nipponcolors.com/#mizuasagi) 的水浅葱、青碧和藍。

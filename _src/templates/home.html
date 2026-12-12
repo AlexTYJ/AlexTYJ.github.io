@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "components.html" import section_title, socials, time_rows with context %}
+{% block main %}
+    <section class="hero" aria-labelledby="identity">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="place">{{ icon("map-pin") }}{{ bi(profile.location, profile.location_zh) }}<span class="place-rule"></span><time class="shanghai-time" aria-live="off"></time></div>
+          <div class="signature">
+            <h1 id="identity"><span class="latin-name">Yujie <em>Tu</em></span> <span class="han-name" lang="zh-CN">{{ profile.name_zh }}</span></h1>
+            <button class="card-trigger" type="button" aria-label="Open contact card" data-aria-zh="打开电子名片" data-dialog="contact" aria-haspopup="dialog">
+              <img class="portrait" src="{{ link('/images/' + profile.avatar) }}" width="50" height="50" alt="Yujie Tu · 涂宇杰" fetchpriority="high">
+              <span class="tip">{{ bi("Contact card", "电子名片") }}</span>
+            </button>
+          </div>
+          <p class="role">{{ bi("PhD student in speech recognition", "语音识别方向博士生") }}</p>
+          <p class="affiliation">{{ bi("Shanghai Innovation Institute & Institute of Automation, CAS", "上海创智学院 & 中国科学院自动化研究所") }}</p>
+          {{ socials() }}
+        </div>
+        <section id="visitors">
+          {{ section_title("visitors") }}
+          {% include "visitors.html" %}
+        </section>
+      </div>
+    </section>
+    <div class="wrap reading-grid">
+      <aside class="contents">
+        <details open>
+          <summary>{{ icon("list") }}{{ bi("On this page", "本页目录") }}{{ icon("chevron-down") }}</summary>
+          <nav aria-label="On this page" data-aria-zh="本页目录">
+            {% for item in sections %}
+            <a href="#{{ item.id }}" data-section="{{ item.id }}"{% if loop.first %} aria-current="location"{% endif %}>{{ bi(item.en, item.zh) }}</a>
+            {% endfor %}
+          </nav>
+        </details>
+      </aside>
+      <div class="reading">
+        <section id="about">
+          {{ section_title("about") }}
+          <div class="body-copy en" lang="en">{{ bios.en }}</div>
+          <div class="body-copy zh" lang="zh-CN">{{ bios.zh }}</div>
+        </section>
+        <section id="news">
+          {{ section_title("news") }}
+          {% for batch in [news[:4], news[4:]] if batch %}
+          {% if loop.index == 2 %}
+          <details class="older">
+            <summary>{{ icon("chevron-down") }}<span class="when-closed">{{ bi(batch|length ~ " earlier updates", "更早的 " ~ batch|length ~ " 条动态") }}</span><span class="when-open">{{ bi("Show less", "收起早期动态") }}</span></summary>
+          {% endif %}
+          <ol class="updates">
+            {% for item in batch %}
+            <li>
+              <time datetime="{{ item.date.isoformat() }}">{{ bi(item.date.strftime("%b %Y"), item.date.strftime("%Y.%m")) }}</time>
+              <span class="emoji" aria-hidden="true">{{ item.emoji }}</span>
+              <div>
+              {% for lang in ["en", "zh"] %}
+                <span class="{{ lang }}" lang="{{ 'en' if lang=='en' else 'zh-CN' }}">
+                {%- if item.url is defined -%}
+                  {%- set parts = item[lang].split(item.link_text, 1) -%}
+                  {{ parts[0] }}<a href="{{ link(item.url) }}">{{ item.link_text }}</a>{{ parts[1] }}
+                {%- else -%}{{ item[lang] }}{%- endif -%}
+                </span>
+              {% endfor %}
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+          {% if loop.index == 2 %}</details>{% endif %}
+          {% endfor %}
+        </section>
+
+        <section id="selected-work">
+          {{ section_title("selected-work") }}
+          <div class="featured-grid">
+            {% for p in featured %}
+            <a class="work-card" href="{{ link(p.permalink) }}" aria-labelledby="featured-title-{{ loop.index }}">
+              <div class="work-visual"><img src="{{ link('/images/' + p.figure) }}" alt="" loading="lazy"></div>
+              <div class="work-text">
+                <h3 id="featured-title-{{ loop.index }}">{{ p.title }}</h3>
+                <p>{{ bi(p.featured_summary_en, p.featured_summary_zh) }}</p>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section id="education">
+          {{ section_title("education") }}
+          {{ time_rows("education") }}
+        </section>
+        <section id="experience">
+          {{ section_title("experience") }}
+          {{ time_rows("experience") }}
+        </section>
+      </div>
+    </div>
+{% endblock %}

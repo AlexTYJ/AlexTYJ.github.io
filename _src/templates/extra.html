@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "components.html" import paper_entry with context %}
+{% block main %}
+  <div class="wrap extra">
+    <h1>{{ bi(title,title_zh) if title != title_zh else title }}</h1>
+    {% if slug == "sitemap" %}
+    <p>A list of all the posts and pages found on the site. For you robots out there, there is an <a href="{{ link('/sitemap.xml') }}">XML version</a> available for digesting as well.</p>
+    {% elif slug == "terms" %}
+    <p>{{ bi("The visitor map uses approximate IP locations grouped into one-degree cells. The map database stores only grid cells and visit counts. A session flag prevents repeated counting as you browse in the same tab.", "访客地图按 IP 估算访问区域，以一度经纬网格汇总。地图数据库只保存网格和访问次数，通过当前标签页的会话标记避免重复计数。") }}</p>
+    <p>{{ bi("Published:", "发布时间：") }} June 06, 2016</p>
+    <nav class="small-toc">
+      <span>{{ bi("On This Page", "本页内容") }}</span>
+      <a href="#privacy-policy">Privacy Policy</a>
+      <a href="#log-files">Log Files</a>
+      <a href="#cookies-and-web-beacons">Cookies and Web Beacons</a>
+      <a href="#google-analytics">Google Analytics</a>
+    </nav>
+    {% endif %}
+    {% if fragment %}<div class="prose">{{ fragment }}</div>{% endif %}
+    {% if slug in ["sitemap", "page-archive", "archive-layout-with-content"] %}
+    <h2>Pages</h2>
+    <ul class="page-list">
+      {% for url, name in directory.items() if url != name %}<li><a href="{{ link(url) }}">{{ name }}</a></li>{% endfor %}
+    </ul>
+    <details class="file-list">
+      <summary>{{ icon("chevron-down") }} {{ bi("Files and redirects", "文件与跳转链接") }}</summary>
+      <ul class="page-list">
+        {% for url, name in directory.items() if url == name %}<li><a href="{{ link(url) }}">{{ name }}</a></li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% if slug == "sitemap" %}<h2>Posts</h2>{% endif %}
+    {% if slug in ["collection-archive", "sitemap"] %}
+      <h2 id="portfolio"><a href="{{ link('/portfolio/') }}">portfolio</a></h2>
+      <h2 id="publications"><a href="{{ link('/publications/') }}">publications</a></h2>
+      {% for p in papers|reverse %}{{ paper_entry(p) }}{% endfor %}
+      <h2 id="talks">talks</h2><h2 id="teaching">teaching</h2>
+    {% endif %}
+    {% if slug in ["404", "portfolio", "tags", "categories", "year-archive"] %}
+      <p><a href="{{ link('/') }}">{{ bi("Home", "首页") }}</a> · <a href="{{ link('/sitemap/') }}">{{ bi("Sitemap", "站点地图") }}</a></p>
+    {% endif %}
+  </div>
+{% endblock %}

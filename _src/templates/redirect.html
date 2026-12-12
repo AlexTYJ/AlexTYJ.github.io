@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url={{ target }}">
+  <script>location.replace({{ target|tojson }} + location.search + location.hash);</script>
+</head>
+<body><a href="{{ target }}">Continue</a></body>
+</html>
