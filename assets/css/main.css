@@ -262,7 +262,7 @@ html[data-theme="light"] #theme-toggle .icon-sun, html[data-theme="dark"] #theme
   position: relative;
   width: fit-content;
   font-size: clamp(90px, 7.9vw, 116px);
-  margin: 10px 0 18px -4px;
+  margin: 6px 0 16px -4px;
 }
 .hero h1 {
   display: flex;
@@ -272,7 +272,15 @@ html[data-theme="light"] #theme-toggle .icon-sun, html[data-theme="dark"] #theme
   line-height: 1.03;
   font-size: inherit;
 }
-.latin-name { white-space: nowrap; }
+.latin-name {
+  white-space: nowrap;
+  line-height: .94;
+  letter-spacing: -.012em;
+  -webkit-text-stroke: .009em currentColor;
+  /* Keep the Latin and Chinese names on the same baseline. */
+  transform-origin: center 84%;
+  transform: scaleY(.83);
+}
 .latin-name em { font-weight: 400; color: var(--ai); }
 html[data-theme="dark"] .latin-name em { color: var(--accent); }
 .han-name {
