@@ -1,0 +1,31 @@
+{
+  "endpoint": "https://alextyj-github-io.alextuyujie.workers.dev/visits",
+  "at": "2026-12-14T05:22:32+00:00",
+  "cells": [
+    {
+      "lon": -112,
+      "lat": 41,
+      "visits": 1
+    },
+    {
+      "lon": 25,
+      "lat": 52,
+      "visits": 1
+    },
+    {
+      "lon": 104,
+      "lat": 1,
+      "visits": 3
+    },
+    {
+      "lon": 114,
+      "lat": 22,
+      "visits": 1
+    },
+    {
+      "lon": 140,
+      "lat": 36,
+      "visits": 1
+    }
+  ]
+}

@@ -27,7 +27,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 访客地图
 
-地图的累计访问次数是各地区已记录访问次数之和。统计服务返回空列表时显示 0，服务未连接或请求失败时隐藏次数。地图数据来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)，使用 [world-atlas](https://github.com/topojson/world-atlas) 的陆地轮廓和 [d3-geo](https://github.com/d3/d3-geo) 的 Natural Earth I 投影。字体、图标和地图相关许可见 `assets/licenses/`。
+地图的累计访问次数是各地区已记录访问次数之和。首页先显示带日期的真实统计，收到实时数据后更新红点和总数。首次访问的 POST 失败时，浏览器自动改用只读 GET，避免重复计数。网络恢复或切回页面时可以重新读取。接口确实返回空列表时显示 0。
+
+发布前可运行 `python3 _src/build.py --refresh-visitors`，从公开接口读取最新汇总，更新 `_src/data/visitors.json` 和首页。普通构建可以离线完成。统计域名不可达时，地图保留当前标签页或发布时最近一次成功读取的结果，标注 UTC 日期。未能送达统计服务的访问无法计入。
+
+地图数据来自 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)，使用 [world-atlas](https://github.com/topojson/world-atlas) 的陆地轮廓和 [d3-geo](https://github.com/d3/d3-geo) 的 Natural Earth I 投影。字体、图标和地图相关许可见 `assets/licenses/`。
 
 在 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 从 GitHub 导入此仓库，选择 `master` 分支，根目录用 `/`，Worker 名称填 `alextyj-github-io`，构建命令留空，部署命令用 `npx wrangler deploy`。也可以在仓库根目录运行 `npx wrangler login` 和 `npx wrangler deploy`。配置文件会创建 SQLite Durable Object。默认只接受来自 `https://alextyj.github.io` 的网页写入。自定义域名时同步调整根目录和 `_visitor/` 下两份 `wrangler.jsonc` 的 `SITE_ORIGIN`。
 

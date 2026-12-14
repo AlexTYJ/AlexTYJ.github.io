@@ -2,9 +2,12 @@
   "use strict";
   const figure = document.querySelector(".visitor-map");
   const endpoint = document.currentScript.dataset.endpoint;
+  if (!endpoint || !/^https?:$/.test(location.protocol)) return;
   const sessionKey = "yt-signal.visited";
-  const root = document.documentElement;
-  let cells = [];
+  const cacheKey = "yt-signal.map:" + endpoint;
+  const stamp = figure && figure.querySelector(".snapshot time");
+  let pending = false;
+  let lastAttempt = 0;
 
   // Natural Earth I forward projection from d3-geo. See assets/licenses/d3-geo.txt.
   function project(lon, lat) {
@@ -15,78 +18,105 @@
     return [540 + 191 * x, 280 - 191 * y];
   }
 
-  function draw() {
-    const canvas = figure.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(2, 0, 0, 2, 0, 0);
-    ctx.clearRect(0, 0, 1080, 565);
-    ctx.fillStyle = getComputedStyle(figure).getPropertyValue("--red").trim();
-    const size = Math.min(4, Math.max(2.8, 1500 / canvas.clientWidth));
+  function dots(cells) {
+    // Round caps keep the dots legible at every zoom level without a canvas.
+    const path = [];
     for (const {lon, lat, visits} of cells) {
       const [x, y] = project(lon, lat);
-      // Deterministic spacing around a coarse cell. Compress large totals to limit overdraw.
       const n = Math.min(85, visits <= 10 ? visits : Math.round(10 + 7 * Math.log(visits / 10)));
-      ctx.globalAlpha = .88;
       for (let i = 0; i < n; i++) {
         const a = i * 2.399963 + lon * .17 + lat * .41;
         const r = Math.sqrt(i) * 4.7;
-        ctx.beginPath();
-        ctx.arc(x + r * Math.cos(a), y + r * Math.sin(a), size, 0, Math.PI * 2);
-        ctx.fill();
+        path.push("M" + (x + r * Math.cos(a)).toFixed(2) + "," + (y + r * Math.sin(a)).toFixed(2) + "h.01");
       }
     }
+    return path.join("");
   }
 
-  function render(rows) {
+  function valid(cells) {
+    return Array.isArray(cells) && cells.every(c => c &&
+      Number.isInteger(c.lon) && Math.abs(c.lon) <= 180 &&
+      Number.isInteger(c.lat) && Math.abs(c.lat) <= 90 &&
+      Number.isSafeInteger(c.visits) && c.visits > 0) &&
+      Number.isSafeInteger(cells.reduce((n, c) => n + c.visits, 0));
+  }
+
+  function render(cells, at, cached) {
     if (!figure) return;
-    cells = rows.filter(c => c && Number.isFinite(c.lon) && Math.abs(c.lon) <= 180 &&
-      Number.isFinite(c.lat) && Math.abs(c.lat) <= 90 && Number.isSafeInteger(c.visits) && c.visits > 0);
-    // The map compresses dense clusters, so count the recorded visits before drawing.
-    const total = cells.reduce((sum, cell) => sum + cell.visits, 0);
-    if (rows.length !== cells.length || !Number.isSafeInteger(total)) return;
+    const total = cells.reduce((n, c) => n + c.visits, 0);
     const counter = figure.querySelector(".visit-total");
-    if (counter) {
-      counter.querySelector("strong").textContent = total.toLocaleString("en-US");
-      counter.querySelector(".en").textContent = total === 1 ? "visit" : "visits";
-      counter.hidden = false;
-    }
-    figure.dataset.state = cells.length ? "available" : "empty";
-    draw();
-    new MutationObserver(draw).observe(root, {attributes:true, attributeFilter:["data-theme"]});
-    new ResizeObserver(draw).observe(figure);
+    const iso = new Date(at).toISOString();
+    stamp.dateTime = iso;
+    stamp.textContent = iso.slice(0, 10);
+    stamp.title = iso.slice(0, 16).replace("T", " ") + " UTC";
+    figure.querySelector(".visit-points").setAttribute("d", dots(cells));
+    counter.querySelector("strong").textContent = total.toLocaleString("en-US");
+    counter.querySelector(".en").textContent = total === 1 ? "visit" : "visits";
+    counter.hidden = false;
+    figure.dataset.state = cached ? "snapshot" : cells.length ? "available" : "empty";
   }
 
-  async function load() {
-    const offline = () => { if (figure) figure.dataset.state = "offline"; };
-    if (!endpoint || !/^https?:$/.test(location.protocol)) return offline();
-    let record = !navigator.globalPrivacyControl && navigator.doNotTrack !== "1";
-    try { if (sessionStorage.getItem(sessionKey)) record = false; }
-    catch { record = false; }
-    if (!record && !figure) return;
+  // A previous read in this tab can be fresher than the HTML on GitHub Pages.
+  if (stamp) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(cacheKey));
+      if (saved && saved.at > (Date.parse(stamp.dateTime) || 0) && saved.at <= Date.now() &&
+          valid(saved.cells)) render(saved.cells, saved.at, true);
+    } catch { /* Storage is optional. The HTML already contains a dated map. */ }
+  }
+
+  function shouldRecord() {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return false;
+    try {
+      if (sessionStorage.getItem(sessionKey)) return false;
+      // A lost response can still mean a successful write. Never retry a POST.
+      sessionStorage.setItem(sessionKey, "1");
+      return true;
+    } catch { return false; }
+  }
+
+  async function request(method) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6500);
     try {
       const response = await fetch(endpoint, {
-        method: record ? "POST" : "GET", credentials: "omit", referrerPolicy: "strict-origin",
+        method, credentials: "omit", referrerPolicy: "strict-origin",
         cache: "no-store", signal: controller.signal
       });
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      if (!Array.isArray(data.cells)) throw new Error();
-      if (record) sessionStorage.setItem(sessionKey, "1");
-      render(data.cells);
-    } catch { offline(); }
+      if (!response.ok) return null;
+      const {cells} = await response.json();
+      return valid(cells) ? cells : null;
+    } catch { return null; }
     finally { clearTimeout(timer); }
   }
 
-  if (document.visibilityState === "visible") load();
-  else {
-    const onVisible = () => {
-      if (document.visibilityState !== "visible") return;
-      document.removeEventListener("visibilitychange", onVisible);
-      load();
-    };
-    document.addEventListener("visibilitychange", onVisible);
+  async function load() {
+    if (pending || document.visibilityState !== "visible" || navigator.onLine === false) return;
+    const record = !lastAttempt && shouldRecord();
+    if (!record && !figure) return;
+    pending = true;
+    lastAttempt = Date.now();
+    if (figure && figure.dataset.state === "offline") figure.dataset.state = "loading";
+    try {
+      let cells = record ? await request("POST") : null;
+      if (!cells && figure) cells = await request("GET");
+      if (cells) {
+        const at = Date.now();
+        render(cells, at, false);
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({at, cells})); } catch {}
+      } else if (figure) {
+        figure.dataset.state = stamp.dateTime ? "snapshot" : "offline";
+      }
+    } finally { pending = false; }
   }
+
+  // Refresh after a network change or returning from another tab, without polling.
+  function resume() {
+    if (!lastAttempt || (figure && Date.now() - lastAttempt > 5000)) load();
+  }
+  document.addEventListener("visibilitychange", resume);
+  addEventListener("focus", resume);
+  addEventListener("pageshow", event => { if (event.persisted) resume(); });
+  addEventListener("online", load);
+  load();
 })();

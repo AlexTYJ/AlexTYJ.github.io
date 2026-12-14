@@ -1,13 +1,17 @@
 """Build a portable static site. All paths are relative to this independent folder."""
-from datetime import date, datetime
+from argparse import ArgumentParser
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from hashlib import sha256
 from html import unescape
 import io
 import json
+import math
 from pathlib import Path
 import re
 from urllib.parse import quote, urlsplit
+from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
@@ -34,6 +38,56 @@ env = Environment(
 
 def read_data(name):
     return yaml.safe_load((DATA / (name + ".yml")).read_text(encoding="utf-8"))
+
+
+def visitor_dots(cells):
+    """Render the same Natural Earth I dots as visitors.js, including without JS."""
+    dots = []
+    for cell in cells:
+        lon, lat, visits = cell["lon"], cell["lat"], cell["visits"]
+        if not (all(type(value) is int for value in (lon, lat, visits)) and
+                abs(lon) <= 180 and abs(lat) <= 90 and 0 < visits < 2**53):
+            raise ValueError("Invalid visitor grid cell")
+        longitude, p = math.radians(lon), math.radians(lat)
+        p2, p4 = p * p, p ** 4
+        x = 540 + 191 * longitude * (.8707 - .131979 * p2 + p4 * (-.013791 + p4 * (.003971 * p2 - .001529 * p4)))
+        y = 280 - 191 * p * (1.007226 + p2 * (.015085 + p4 * (-.044475 + .028874 * p2 - .005916 * p4)))
+        n = visits if visits <= 10 else min(85, round(10 + 7 * math.log(visits / 10)))
+        for i in range(n):
+            a, r = i * 2.399963 + lon * .17 + lat * .41, math.sqrt(i) * 4.7
+            dots.append(f"M{x + r * math.cos(a):.2f},{y + r * math.sin(a):.2f}h.01")
+    return "".join(dots)
+
+
+def visitor_snapshot(endpoint, refresh):
+    # Only an explicit refresh contacts the public, read-only endpoint.
+    path = DATA / "visitors.json"
+    if refresh:
+        if urlsplit(endpoint).scheme != "https":
+            raise ValueError("Configure an HTTPS visitors_api before refreshing")
+        request = Request(endpoint, headers={"User-Agent": "YujieHomepageMap/1.0", "Accept": "application/json"})
+        with urlopen(request, timeout=12) as response:
+            stamp = parsedate_to_datetime(response.headers["Date"]).astimezone(timezone.utc)
+            rows = json.load(response)["cells"]
+        if not isinstance(rows, list):
+            raise ValueError("Invalid visitor distribution")
+        data = {"endpoint": endpoint, "at": stamp.isoformat(),
+                "cells": [{key: row[key] for key in ("lon", "lat", "visits")} for row in rows]}
+    elif endpoint and path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["endpoint"] != endpoint:
+            return None
+        stamp = datetime.fromisoformat(data["at"])
+    else:
+        return None
+    dots = visitor_dots(data["cells"])
+    total = sum(row["visits"] for row in data["cells"])
+    if total >= 2**53:
+        raise ValueError("Visitor total exceeds the browser's safe integer range")
+    if refresh:
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return dict(dots=dots, total=total, at=data["at"], date=stamp.date().isoformat(),
+                timestamp=stamp.strftime("%Y-%m-%d %H:%M UTC"))
 
 
 def write(path, value):
@@ -227,7 +281,11 @@ def make_sitemap():
     (ROOT / "sitemap.xml").write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
 
 
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("--refresh-visitors", action="store_true", help="Fetch an updated visitor map for offline display")
+args = parser.parse_args()
 profile = read_data("profile")
+snapshot = visitor_snapshot(profile.get("visitors_api", ""), args.refresh_visitors)
 topics = read_data("categories")
 navigation = read_data("navigation")
 sections = read_data("sections")
@@ -256,7 +314,7 @@ env.filters["plain"] = text_only
 contact_files(profile)
 write_index()
 featured = sorted((p for p in papers if "featured_order" in p), key=lambda p: p["featured_order"])
-save_page("/", "home", profile["name"], profile["name_zh"], "/", featured=featured)
+save_page("/", "home", profile["name"], profile["name_zh"], "/", featured=featured, snapshot=snapshot)
 save_page("/publications/", "publications", "Publications", "论文", "/publications/")
 save_page("/projects/", "projects", "Projects", "项目", "/projects/",
           stats=read_data("project_stats"),

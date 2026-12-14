@@ -6,7 +6,7 @@
     {% if slug == "sitemap" %}
     <p>A list of all the posts and pages found on the site. For you robots out there, there is an <a href="{{ link('/sitemap.xml') }}">XML version</a> available for digesting as well.</p>
     {% elif slug == "terms" %}
-    <p>{{ bi("The visitor map uses approximate IP locations grouped into one-degree cells. The map database stores only grid cells and visit counts. A session flag prevents repeated counting as you browse in the same tab.", "访客地图按 IP 估算访问区域，以一度经纬网格汇总。地图数据库只保存网格和访问次数，通过当前标签页的会话标记避免重复计数。") }}</p>
+    <p>{{ bi("The visitor map groups approximate IP locations into one-degree cells. The database stores only grid cells and visit counts. Your browser keeps a session flag to avoid repeat counts and a copy of the public totals in this tab. If live data is unavailable, the map shows the date of the last successful update.", "访客地图按 IP 估算访问区域，以一度经纬网格汇总。地图数据库只保存网格和访问次数。浏览器在当前标签页暂存公开统计和防止重复计数的会话标记。无法获取实时数据时，地图会标明最近一次成功更新的日期。") }}</p>
     <p>{{ bi("Published:", "发布时间：") }} June 06, 2016</p>
     <nav class="small-toc">
       <span>{{ bi("On This Page", "本页内容") }}</span>
